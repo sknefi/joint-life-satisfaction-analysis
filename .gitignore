@@ -32,3 +32,8 @@ data/processed/*.metadata.json
 
 # Develop PDFs are small, reviewed project deliverables.
 !02_develop/output/*.pdf
+
+# Keep the three supplied Assure assignment briefs in version control.
+!03_assure/subject/model_assurance_report_part1_backtesting.pdf
+!03_assure/subject/model_assurance_report_part2_uncertainty.pdf
+!03_assure/subject/model_assurance_report_part3_stress.pdf

@@ -1,0 +1,17 @@
+Directory: 03_assure/subject
+Purpose: Original Model Assurance Report assignment briefs for 4EK481 & 4EK666 Modelling in Data Science.
+
+Source:
+https://moodle.vse.cz/course/view.php?id=24132&section_id=167481
+
+Stored files
+------------
+
+1. model_assurance_report_part1_backtesting.pdf
+   Title: Model Assurance Report - Part I: Backtesting
+
+2. model_assurance_report_part2_uncertainty.pdf
+   Title: Model Assurance Report - Part II: Uncertainty
+
+3. model_assurance_report_part3_stress.pdf
+   Title: Model Assurance Report - Part III: Stress
