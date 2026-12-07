@@ -1,0 +1,1006 @@
+{
+  "comparisons": {
+    "forest": {
+      "gain": 0.022720507986903504,
+      "interval": [
+        0.011804246453021184,
+        0.0334358567318187
+      ],
+      "p_holm": 0.001999000499750125,
+      "p_raw": 0.0009995002498750624,
+      "status": "amber"
+    },
+    "ordinal": {
+      "gain": 0.0334358567318187,
+      "interval": [
+        0.021430697489830397,
+        0.04643317789463231
+      ],
+      "p_holm": 0.0014992503748125937,
+      "p_raw": 0.0004997501249375312,
+      "status": "amber"
+    }
+  },
+  "completed_at_utc": "2026-12-06T16:05:06.538873+00:00",
+  "counts": {
+    "country_test": 9296,
+    "production_validation": 5007,
+    "same_country_test": 10079,
+    "target_missing": 316,
+    "train": 34740
+  },
+  "cv_scores": {
+    "baseline": {
+      "high_brier": 0.19903164378062493,
+      "log_loss": 1.9990772031090074,
+      "mae": 1.5653841555852186,
+      "rps": 0.12514909964069174
+    },
+    "boosting": {
+      "high_brier": 0.14513136073784016,
+      "log_loss": 1.714880308429833,
+      "mae": 1.2248724317568325,
+      "rps": 0.09631144225011125
+    },
+    "forest": {
+      "high_brier": 0.14969679326717378,
+      "log_loss": 1.7529886656629317,
+      "mae": 1.2504110248238187,
+      "rps": 0.09870176543159014
+    },
+    "ordinal": {
+      "high_brier": 0.14939984526592107,
+      "log_loss": 1.8017496580369101,
+      "mae": 1.2548847475370182,
+      "rps": 0.10010982141195335
+    }
+  },
+  "decision": "Retain frozen champion for bounded research comparison; no unrestricted subgroup sign-off. Review flagged groups before wider use.",
+  "direction": {
+    "causal": false,
+    "interval": [
+      0.044170457265980366,
+      0.05278908307397654
+    ],
+    "mean_score_change": 0.3127851685111037,
+    "median_score_change": 0.3406322558145134,
+    "n": 8354,
+    "p05_p95_change": [
+      -0.0439809682117864,
+      0.5743276932189482
+    ],
+    "wrong_way_fraction": 0.04836006703375628
+  },
+  "fitting_calls": 0,
+  "identity": {
+    "evaluation_code_sha256": "2b25830c1f237b2957a3a11b564716387f9dfa7774ca8890056f25633f4eab9b",
+    "model_sha256": {
+      "baseline": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1",
+      "boosting": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6",
+      "forest": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593",
+      "ordinal": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731"
+    },
+    "protocol_sha256": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+    "source_sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "income_reference": {
+    "income_missing": {
+      "effective_n": 3299.930675350388,
+      "estimate": 0.7288720428916939,
+      "n": 5104
+    },
+    "income_observed": {
+      "effective_n": 18999.978859919545,
+      "estimate": 0.7084924727880788,
+      "n": 29636
+    },
+    "interpretation": "A difference flags selection risk; neither imputation nor weighting identifies an MNAR correction.",
+    "training_missing_income_fraction": 0.14691997697179043
+  },
+  "inference_placebo": {
+    "countries": 30,
+    "excluded_countries": [
+      "AT",
+      "FR",
+      "GB",
+      "LT",
+      "MK",
+      "RS"
+    ],
+    "interpretation": "Training-only random-label design/software check, not a causal placebo or hidden-confounding bound.",
+    "interval": [
+      -0.011984797457171098,
+      0.011626416092101253
+    ],
+    "mean_gap": -5.280717003534297e-05,
+    "n": 34740,
+    "repetitions": 1000
+  },
+  "inference_reference": {
+    "analysis_n": 34740,
+    "analysis_partition": "train only",
+    "bootstrap_repetitions": 1000,
+    "contrasts": [
+      {
+        "causal": false,
+        "ci_high": 0.36132173025826836,
+        "ci_low": 0.3218109493551613,
+        "contrast": "income_high_minus_low",
+        "estimate": 0.34239573320850347,
+        "standard_error": 0.00989458468979379
+      },
+      {
+        "causal": false,
+        "ci_high": 0.21219829930707634,
+        "ci_low": 0.16222403378023914,
+        "contrast": "paid_minus_unemployed",
+        "estimate": 0.18667629696332155,
+        "standard_error": 0.012510293905958777
+      }
+    ],
+    "excluded_countries": [
+      "AT",
+      "FR",
+      "GB",
+      "LT",
+      "MK",
+      "RS"
+    ],
+    "interval_method": "percentile iid respondent bootstrap within fixed countries; approximate, not full survey-design intervals",
+    "limitations": "No definitive PSU/stratum identifiers; within-country cluster dependence, nonresponse and measurement bias are not repaired.",
+    "missing_income_fraction": 0.1470439785995491,
+    "overall": [
+      {
+        "ci_high": 0.7301381692573402,
+        "ci_low": 0.721558002302821,
+        "effective_n": 34740.0,
+        "estimate": 0.7257340241796201,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.0022156626144495613,
+        "suppressed": false,
+        "value": "unweighted"
+      },
+      {
+        "ci_high": 0.7177208769742642,
+        "ci_low": 0.7060407178325707,
+        "effective_n": 22271.986687342353,
+        "estimate": 0.7117644573478855,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.0029862171227621878,
+        "suppressed": false,
+        "value": "equal_country"
+      },
+      {
+        "ci_high": 0.6842360668192254,
+        "ci_low": 0.6593625932668256,
+        "effective_n": 5663.232419842534,
+        "estimate": 0.6714149353585919,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.006399284195367233,
+        "suppressed": false,
+        "value": "population"
+      }
+    ],
+    "population_scope": "30 training-country EVS populations, private-household adults, 2017-2021; conditional on target-response assumptions",
+    "seed": 42,
+    "source_parquet_sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+    "split_probability_max": 0.7,
+    "split_probability_min": 0.5,
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "weight_rule": "gwght / P(train | country, A170); multiply by country-size factor for pooling"
+  },
+  "limitations": [
+    "Approximate iid-within-country metric intervals; no definitive national PSU/strata identifiers.",
+    "Six transfer countries are too few for strong claims about arbitrary new contexts.",
+    "Numeric-mean bias/MZ is auxiliary; original ordinal-median MAE rule is unchanged.",
+    "Local protocol receipt is not independent third-party preregistration."
+  ],
+  "model_file_bytes": {
+    "baseline": 418,
+    "boosting": 525163,
+    "forest": 14930909,
+    "ordinal": 2644
+  },
+  "mz": {
+    "clusters": 30,
+    "covariance": [
+      [
+        0.028154536795803955,
+        -0.003969841752442739
+      ],
+      [
+        -0.0039698417524427375,
+        0.0005627108722843893
+      ]
+    ],
+    "intercept": -0.5629216386099578,
+    "intervals": [
+      [
+        -0.9060971359751178,
+        -0.2197461412447978
+      ],
+      [
+        1.0273724521672716,
+        1.1244043950279694
+      ]
+    ],
+    "joint_f": 7.6814599092062466,
+    "p_holm": 0.002103677671279174,
+    "p_raw": 0.002103677671279174,
+    "scope": "Auxiliary numeric expectation; CR1 country clusters, approximate F(2,G-1).",
+    "slope": 1.0758884235976205,
+    "standard_errors": [
+      0.1677931369150835,
+      0.02372152761279065
+    ]
+  },
+  "partitions": {
+    "country_test": {
+      "baseline": {
+        "high_brier": {
+          "estimate": 0.19799626893635403,
+          "interval": [
+            0.19410978759277264,
+            0.2023186286936669
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.9978855277687528,
+          "interval": [
+            1.9848174694261302,
+            2.0118745588761353
+          ]
+        },
+        "mae": {
+          "estimate": 1.5296901893287436,
+          "interval": [
+            1.4998897375215148,
+            1.560996665232358
+          ]
+        },
+        "rps": {
+          "estimate": 0.1227413994580248,
+          "interval": [
+            0.12078932730106938,
+            0.12482438998924855
+          ]
+        },
+        "skill": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "boosting": {
+        "high_brier": {
+          "estimate": 0.1464933300446344,
+          "interval": [
+            0.14241855145582383,
+            0.1505125900171739
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.7240705278791533,
+          "interval": [
+            1.7071296472756434,
+            1.7404742607362762
+          ]
+        },
+        "mae": {
+          "estimate": 1.1895438898450947,
+          "interval": [
+            1.1646918029259898,
+            1.2145062392426849
+          ]
+        },
+        "rps": {
+          "estimate": 0.09377908673597725,
+          "interval": [
+            0.09203137682594092,
+            0.09555228309590783
+          ]
+        },
+        "skill": {
+          "estimate": 0.22236286919831216,
+          "interval": [
+            0.20816566646381238,
+            0.2358254945590729
+          ]
+        }
+      },
+      "forest": {
+        "high_brier": {
+          "estimate": 0.14716818584255825,
+          "interval": [
+            0.1429064931988583,
+            0.15129216558983563
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.7371162191363174,
+          "interval": [
+            1.7186819571856335,
+            1.7552646404506094
+          ]
+        },
+        "mae": {
+          "estimate": 1.1837349397590362,
+          "interval": [
+            1.159522913080895,
+            1.2083718803786574
+          ]
+        },
+        "rps": {
+          "estimate": 0.09410738451509403,
+          "interval": [
+            0.09234927952586389,
+            0.09588077678815408
+          ]
+        },
+        "skill": {
+          "estimate": 0.22616033755274256,
+          "interval": [
+            0.21210010892741613,
+            0.23981760984164985
+          ]
+        }
+      },
+      "ordinal": {
+        "high_brier": {
+          "estimate": 0.1472199918465489,
+          "interval": [
+            0.14295730883646937,
+            0.15133370468456592
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.7744756759638645,
+          "interval": [
+            1.759280473123716,
+            1.7896844814302848
+          ]
+        },
+        "mae": {
+          "estimate": 1.2012693631669535,
+          "interval": [
+            1.1759869836488812,
+            1.2248278829604131
+          ]
+        },
+        "rps": {
+          "estimate": 0.09545210262856951,
+          "interval": [
+            0.09369090732432551,
+            0.0971743401680526
+          ]
+        },
+        "skill": {
+          "estimate": 0.21469760900140644,
+          "interval": [
+            0.20227522476392043,
+            0.22617018189127563
+          ]
+        }
+      }
+    },
+    "same_country_test": {
+      "baseline": {
+        "high_brier": {
+          "estimate": 0.20122436741497357,
+          "interval": [
+            0.19737217452293082,
+            0.20516726601174087
+          ]
+        },
+        "log_loss": {
+          "estimate": 2.0098401255203884,
+          "interval": [
+            1.997397825473046,
+            2.0226035477868543
+          ]
+        },
+        "mae": {
+          "estimate": 1.5880543704732613,
+          "interval": [
+            1.5592816747693223,
+            1.618223534080762
+          ]
+        },
+        "rps": {
+          "estimate": 0.12680417137557518,
+          "interval": [
+            0.12486866738387972,
+            0.12891445568825877
+          ]
+        },
+        "skill": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "boosting": {
+        "high_brier": {
+          "estimate": 0.14671694864660773,
+          "interval": [
+            0.1430318313461696,
+            0.15035821189047235
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.7199340589527883,
+          "interval": [
+            1.704405014283737,
+            1.735745133676501
+          ]
+        },
+        "mae": {
+          "estimate": 1.2294870522869332,
+          "interval": [
+            1.2057719019744022,
+            1.254598670503026
+          ]
+        },
+        "rps": {
+          "estimate": 0.0969789318009854,
+          "interval": [
+            0.09521646163353152,
+            0.09877689163679618
+          ]
+        },
+        "skill": {
+          "estimate": 0.22579032862676496,
+          "interval": [
+            0.21251045512613256,
+            0.23889996879441616
+          ]
+        }
+      },
+      "forest": {
+        "high_brier": {
+          "estimate": 0.1508933975094706,
+          "interval": [
+            0.14694843312434067,
+            0.15466658837890493
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.7510364275387245,
+          "interval": [
+            1.734481093871832,
+            1.7675128876061466
+          ]
+        },
+        "mae": {
+          "estimate": 1.2522075602738367,
+          "interval": [
+            1.2280955451929756,
+            1.2761186625657308
+          ]
+        },
+        "rps": {
+          "estimate": 0.09911427493942152,
+          "interval": [
+            0.09730535789871708,
+            0.10092915115763643
+          ]
+        },
+        "skill": {
+          "estimate": 0.21148319380232417,
+          "interval": [
+            0.1977936063009993,
+            0.2249101961636946
+          ]
+        }
+      },
+      "ordinal": {
+        "high_brier": {
+          "estimate": 0.1505113408936353,
+          "interval": [
+            0.14661086255268818,
+            0.15435028109963359
+          ]
+        },
+        "log_loss": {
+          "estimate": 1.8063216950403758,
+          "interval": [
+            1.7920909131259795,
+            1.8215989621763375
+          ]
+        },
+        "mae": {
+          "estimate": 1.262922909018752,
+          "interval": [
+            1.2399022720507988,
+            1.2871316598868936
+          ]
+        },
+        "rps": {
+          "estimate": 0.10077112880093445,
+          "interval": [
+            0.09900091187742104,
+            0.1026435688479089
+          ]
+        },
+        "skill": {
+          "estimate": 0.2047357241034612,
+          "interval": [
+            0.19225720626328116,
+            0.21704599610383807
+          ]
+        }
+      }
+    }
+  },
+  "production_validation": {
+    "intervals_displayed": false,
+    "model": "boosting",
+    "n": 5007,
+    "reliability": [
+      {
+        "bin": 0,
+        "n": 1,
+        "observed": 0.0,
+        "predicted": 0.07804767660115892
+      },
+      {
+        "bin": 1,
+        "n": 61,
+        "observed": 0.09836065573770492,
+        "predicted": 0.15908466953874084
+      },
+      {
+        "bin": 2,
+        "n": 161,
+        "observed": 0.2360248447204969,
+        "predicted": 0.2537334613870203
+      },
+      {
+        "bin": 3,
+        "n": 306,
+        "observed": 0.3104575163398693,
+        "predicted": 0.35182786233248314
+      },
+      {
+        "bin": 4,
+        "n": 361,
+        "observed": 0.3988919667590028,
+        "predicted": 0.4524336478033288
+      },
+      {
+        "bin": 5,
+        "n": 438,
+        "observed": 0.541095890410959,
+        "predicted": 0.5498780935996869
+      },
+      {
+        "bin": 6,
+        "n": 556,
+        "observed": 0.6258992805755396,
+        "predicted": 0.6522270004232587
+      },
+      {
+        "bin": 7,
+        "n": 690,
+        "observed": 0.7420289855072464,
+        "predicted": 0.7512236325940935
+      },
+      {
+        "bin": 8,
+        "n": 1039,
+        "observed": 0.8787295476419634,
+        "predicted": 0.8559849629744083
+      },
+      {
+        "bin": 9,
+        "n": 1394,
+        "observed": 0.9548063127690101,
+        "predicted": 0.9396245702677839
+      }
+    ],
+    "scores": {
+      "high_brier": 0.14538976344085466,
+      "log_loss": 1.711052206773136,
+      "mae": 1.213301378070701,
+      "rps": 0.09630013708264061
+    },
+    "used_for_tuning": false
+  },
+  "protocol": {
+    "base_commit": "9d2499381bb9a917758d5cfa53daa3766606afb0",
+    "bootstrap": {
+      "interval": 0.95,
+      "method": "Paired iid respondent resampling separately within fixed country labels; conditional approximate intervals, not a full survey design.",
+      "repetitions": 2000,
+      "seed": 42,
+      "subgroup_repetitions": 1000
+    },
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "comparison": {
+      "alpha": 0.05,
+      "gain_definition": "challenger MAE minus champion MAE; positive favours champion",
+      "method": "Two-sided centered paired bootstrap p-value for mean absolute-loss differences; Holm across forest, ordinal, and auxiliary joint MZ diagnostic.",
+      "practical_mae_margin": 0.05
+    },
+    "date": "2026-12-06",
+    "decision_policy": "Retain frozen champion for research in represented contexts if T01 is not red; T02/T03 amber means no demonstrated practical superiority; T05/T06 red precludes unrestricted subgroup sign-off. Never silently replace/refit from test results. Transfer remains research-only. Any remedial model change returns to Develop and requires new independent evidence.",
+    "direction": {
+      "eligible_values": [
+        1,
+        9
+      ],
+      "field": "A173",
+      "increase": 1,
+      "interpretation": "Associational behaviour check; not a causal intervention.",
+      "wrong_way_mean_decrease": 0.05
+    },
+    "expected_counts": {
+      "country_test": 9296,
+      "production_validation": 5007,
+      "same_country_test": 10079,
+      "target_missing": 316,
+      "train": 34740
+    },
+    "features": [
+      "X001",
+      "X003",
+      "X025R",
+      "X028",
+      "X047E_EVS5",
+      "A009",
+      "A165",
+      "A173",
+      "cntry_AN"
+    ],
+    "groups": {
+      "age_bins": [
+        17,
+        29,
+        44,
+        59,
+        81,
+        100
+      ],
+      "age_labels": [
+        "18-29",
+        "30-44",
+        "45-59",
+        "60-81",
+        "82+"
+      ],
+      "fields": [
+        "country",
+        "sex",
+        "age",
+        "education",
+        "employment"
+      ],
+      "intervals": "Pointwise exploratory intervals; no per-group significance claims or post-hoc subgroup search.",
+      "minimum_n": 100,
+      "missing_group": "missing"
+    },
+    "held_out_countries": [
+      "AT",
+      "FR",
+      "GB",
+      "LT",
+      "MK",
+      "RS"
+    ],
+    "inference_audit": {
+      "causal_effect": "Not identified: effect, SE, CI and hidden-confounding robustness value N/A. Proposed trial: randomise employment-programme offers, baseline-unemployed adults 18-64, 12-month A170 primary outcome, no peeking; ITT identifies the offer effect.",
+      "placebo": "Random approximately half-and-half labels within each training country; weighted high-satisfaction gap; software/design check only, not a causal placebo or hidden-confounding test.",
+      "placebo_repetitions": 1000,
+      "scope": "Training-only descriptive estimates from Develop; no predictive ranking of population estimators.",
+      "seed": 42
+    },
+    "models": {
+      "baseline": {
+        "path": "03_assure/frozen/baseline.joblib",
+        "role": "benchmark",
+        "sha256": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1"
+      },
+      "boosting": {
+        "path": "models/evs_v0_1_0.joblib",
+        "role": "champion",
+        "sha256": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6"
+      },
+      "forest": {
+        "path": "03_assure/frozen/forest.joblib",
+        "role": "challenger",
+        "sha256": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593"
+      },
+      "ordinal": {
+        "path": "03_assure/frozen/ordinal.joblib",
+        "role": "challenger",
+        "sha256": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731"
+      }
+    },
+    "mz": {
+      "forecast": "Expected numeric score sum(k*p_k); auxiliary numeric-scale assumption, not the primary median forecast.",
+      "method": "OLS intercept/slope; country-cluster CR1 covariance, t intervals and approximate joint F(2,G-1) test of (0,1)."
+    },
+    "owner": "Filip Karika",
+    "point_rule": "Lower median of predicted 10-category distribution; primary decision loss absolute error.",
+    "primary_scope": "Unweighted EVS-style respondent in the 30 represented training-country contexts, 2017-2021; fixed country mix.",
+    "reference_files": {
+      "02_develop/results/income_sensitivity.json": "d1573118b30037698a569b6c6ee8cf7be269340f9301097edd050abf50c51a53",
+      "02_develop/results/inference.json": "ad789d8d67cc34231ad2a8e0af0db6b7bae1dc43443f1898b27422a405c4202a",
+      "02_develop/results/production_validation.json": "29425f3b9736320ecb810313d96873d7f70e1eb3bd0e4002c2b4b0d28be89170",
+      "02_develop/results/selection.json": "0a2d8a7d78d2340f526e17652691a97bdc24eab39835f22e447a6f24f06c3a5a",
+      "02_develop/results/splits.json": "07fef498050512704e3f84f54a8cbcb3f549caa5b8627d16205bd2f5abb47048"
+    },
+    "registration": "Local protocol and SHA-256 receipt sealed before evaluation. No Git commit or push, as explicitly requested by the student. Local timestamps are not independent third-party registration.",
+    "secondary_losses": [
+      "log_loss",
+      "rps",
+      "high_brier"
+    ],
+    "source": {
+      "path": "data/processed/evs_v5_0.parquet",
+      "sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84"
+    },
+    "split_seed": 42,
+    "stage": "Assure Part I: Backtesting",
+    "target": "A170",
+    "tests": [
+      {
+        "action": "Red: reject predictive-use sign-off; amber: limited benefit; green: baseline benefit established.",
+        "amber": "0.05 <= skill < 0.20",
+        "green": "skill >= 0.20",
+        "id": "T01",
+        "question": "Skill against naive baseline",
+        "red": "skill < 0.05",
+        "statistic": "1 - champion MAE / baseline MAE"
+      },
+      {
+        "action": "Red: recommend review against the frozen challenger; no automatic refitting or replacement.",
+        "amber": "all other cases",
+        "green": "gain >= 0.05 and adjusted p < 0.05",
+        "id": "T02",
+        "question": "Champion versus forest",
+        "red": "gain <= -0.05 and adjusted p < 0.05",
+        "statistic": "paired MAE gain and Holm p"
+      },
+      {
+        "action": "Same as T02; small superiority alone does not establish practical advantage.",
+        "amber": "all other cases",
+        "green": "gain >= 0.05 and adjusted p < 0.05",
+        "id": "T03",
+        "question": "Champion versus ordinal",
+        "red": "gain <= -0.05 and adjusted p < 0.05",
+        "statistic": "paired MAE gain and Holm p"
+      },
+      {
+        "action": "Amber/red: inspect generalisation gap; do not retune against this test.",
+        "amber": "0.10 < degradation <= 0.20",
+        "green": "degradation <= 0.10",
+        "id": "T04",
+        "question": "Winner CV-to-test degradation",
+        "red": "degradation > 0.20",
+        "statistic": "test MAE / selected training-CV MAE - 1"
+      },
+      {
+        "action": "Red: withhold unrestricted use in flagged groups; exploratory group flags are not multiplicity-controlled discoveries.",
+        "amber": "0.30 < gap <= 0.50",
+        "green": "gap <= 0.30",
+        "id": "T05",
+        "question": "Largest subgroup error gap",
+        "red": "gap > 0.50",
+        "statistic": "max eligible subgroup MAE minus overall MAE"
+      },
+      {
+        "action": "Review flagged groups; MZ is a corrected auxiliary diagnostic, not validation of median unbiasedness.",
+        "amber": "0.25 < bias <= 0.50",
+        "green": "bias <= 0.25",
+        "id": "T06",
+        "question": "Largest subgroup mean bias",
+        "red": "bias > 0.50",
+        "statistic": "max absolute mean(y - expected numeric score), eligible groups"
+      },
+      {
+        "action": "Amber/red: investigate response behaviour in Part III; no monotonic constraints fitted after testing.",
+        "amber": "0.05 < fraction <= 0.15",
+        "green": "fraction <= 0.05",
+        "id": "T07",
+        "question": "Wrong-way response to control +1",
+        "red": "fraction > 0.15",
+        "statistic": "fraction with expected score decreasing by more than 0.05"
+      },
+      {
+        "action": "No public release to unseen countries; red limits transfer and does not by itself reject same-country use.",
+        "amber": "0.10 < degradation <= 0.20",
+        "green": "degradation <= 0.10",
+        "id": "T08",
+        "question": "Country-transfer degradation",
+        "red": "degradation > 0.20",
+        "statistic": "held-country champion MAE / same-country champion MAE - 1"
+      }
+    ],
+    "transfer_scope": "Secondary diagnostic for six held-out country contexts; no extension of public country support.",
+    "version": 1
+  },
+  "receipt": {
+    "identity": {
+      "evaluation_code_sha256": "2b25830c1f237b2957a3a11b564716387f9dfa7774ca8890056f25633f4eab9b",
+      "model_sha256": {
+        "baseline": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1",
+        "boosting": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6",
+        "forest": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593",
+        "ordinal": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731"
+      },
+      "protocol_sha256": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+      "source_sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "pyarrow": "25.0.1",
+        "python": "3.12.14",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      }
+    },
+    "registration": "Local SHA-256 receipt; no Git commit or push, as requested. Not third-party time attestation.",
+    "sealed_at_utc": "2026-12-06T16:04:19.675345+00:00"
+  },
+  "register": [
+    {
+      "action": "Red: reject predictive-use sign-off; amber: limited benefit; green: baseline benefit established.",
+      "amber": "0.05 <= skill < 0.20",
+      "detail": "relative baseline improvement",
+      "green": "skill >= 0.20",
+      "id": "T01",
+      "question": "Skill against naive baseline",
+      "red": "skill < 0.05",
+      "statistic": "1 - champion MAE / baseline MAE",
+      "status": "green",
+      "value": 0.22579032862676496
+    },
+    {
+      "action": "Red: recommend review against the frozen challenger; no automatic refitting or replacement.",
+      "amber": "all other cases",
+      "detail": "forest MAE minus boosting MAE",
+      "green": "gain >= 0.05 and adjusted p < 0.05",
+      "id": "T02",
+      "question": "Champion versus forest",
+      "red": "gain <= -0.05 and adjusted p < 0.05",
+      "statistic": "paired MAE gain and Holm p",
+      "status": "amber",
+      "value": 0.022720507986903504
+    },
+    {
+      "action": "Same as T02; small superiority alone does not establish practical advantage.",
+      "amber": "all other cases",
+      "detail": "ordinal MAE minus boosting MAE",
+      "green": "gain >= 0.05 and adjusted p < 0.05",
+      "id": "T03",
+      "question": "Champion versus ordinal",
+      "red": "gain <= -0.05 and adjusted p < 0.05",
+      "statistic": "paired MAE gain and Holm p",
+      "status": "amber",
+      "value": 0.0334358567318187
+    },
+    {
+      "action": "Amber/red: inspect generalisation gap; do not retune against this test.",
+      "amber": "0.10 < degradation <= 0.20",
+      "detail": "relative CV-to-test degradation",
+      "green": "degradation <= 0.10",
+      "id": "T04",
+      "question": "Winner CV-to-test degradation",
+      "red": "degradation > 0.20",
+      "statistic": "test MAE / selected training-CV MAE - 1",
+      "status": "green",
+      "value": 0.0037674294975207356
+    },
+    {
+      "action": "Red: withhold unrestricted use in flagged groups; exploratory group flags are not multiplicity-controlled discoveries.",
+      "amber": "0.30 < gap <= 0.50",
+      "detail": "worst eligible subgroup: country=GE",
+      "green": "gap <= 0.30",
+      "id": "T05",
+      "question": "Largest subgroup error gap",
+      "red": "gap > 0.50",
+      "statistic": "max eligible subgroup MAE minus overall MAE",
+      "status": "red",
+      "value": 0.929603856803976
+    },
+    {
+      "action": "Review flagged groups; MZ is a corrected auxiliary diagnostic, not validation of median unbiasedness.",
+      "amber": "0.25 < bias <= 0.50",
+      "detail": "worst eligible subgroup: employment=7",
+      "green": "bias <= 0.25",
+      "id": "T06",
+      "question": "Largest subgroup mean bias",
+      "red": "bias > 0.50",
+      "statistic": "max absolute mean(y - expected numeric score), eligible groups",
+      "status": "green",
+      "value": 0.17992909384231331
+    },
+    {
+      "action": "Amber/red: investigate response behaviour in Part III; no monotonic constraints fitted after testing.",
+      "amber": "0.05 < fraction <= 0.15",
+      "detail": "associational expected-score response",
+      "green": "fraction <= 0.05",
+      "id": "T07",
+      "question": "Wrong-way response to control +1",
+      "red": "fraction > 0.15",
+      "statistic": "fraction with expected score decreasing by more than 0.05",
+      "status": "green",
+      "value": 0.04836006703375628
+    },
+    {
+      "action": "No public release to unseen countries; red limits transfer and does not by itself reject same-country use.",
+      "amber": "0.10 < degradation <= 0.20",
+      "detail": "secondary country-transfer degradation",
+      "green": "degradation <= 0.10",
+      "id": "T08",
+      "question": "Country-transfer degradation",
+      "red": "degradation > 0.20",
+      "statistic": "held-country champion MAE / same-country champion MAE - 1",
+      "status": "green",
+      "value": -0.03248766415843207
+    }
+  ],
+  "training_scores": {
+    "baseline": {
+      "high_brier": 0.19904415032767472,
+      "log_loss": 1.9991158370324458,
+      "mae": 1.565601611974669,
+      "rps": 0.1251610968390862
+    },
+    "boosting": {
+      "high_brier": 0.14012517942195454,
+      "log_loss": 1.614411935813547,
+      "mae": 1.1745826137017847,
+      "rps": 0.0923463311266938
+    },
+    "forest": {
+      "high_brier": 0.1384958073757171,
+      "log_loss": 1.5243377102421434,
+      "mae": 1.1474093264248704,
+      "rps": 0.09042724781491711
+    },
+    "ordinal": {
+      "high_brier": 0.14896159225715924,
+      "log_loss": 1.7997834660115721,
+      "mae": 1.2520437535981577,
+      "rps": 0.09988167930403608
+    }
+  }
+}

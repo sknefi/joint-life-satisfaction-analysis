@@ -1,0 +1,17 @@
+{
+  "errors": 0,
+  "failures": 0,
+  "fitting_calls": 0,
+  "installed_wheel": true,
+  "no_new_git_commits": true,
+  "no_staged_changes": true,
+  "original_artifacts_unchanged": true,
+  "pdf_pages": 2,
+  "pdf_sha256": "6da08bc334bd3249dd930f73e212fc8d9d771d4a4edfd8db642d61ddea8e72b1",
+  "python": "3.12.14",
+  "report_revision": "Simpler two-page wording; model, protocol, evaluation code and numerical results unchanged.",
+  "skipped": 0,
+  "source_kit_excludes_private_data": true,
+  "source_kit_manifest_verified": true,
+  "tests_run": 28
+}

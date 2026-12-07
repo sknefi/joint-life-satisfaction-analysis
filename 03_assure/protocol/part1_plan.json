@@ -1,0 +1,225 @@
+{
+  "base_commit": "9d2499381bb9a917758d5cfa53daa3766606afb0",
+  "bootstrap": {
+    "interval": 0.95,
+    "method": "Paired iid respondent resampling separately within fixed country labels; conditional approximate intervals, not a full survey design.",
+    "repetitions": 2000,
+    "seed": 42,
+    "subgroup_repetitions": 1000
+  },
+  "classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "comparison": {
+    "alpha": 0.05,
+    "gain_definition": "challenger MAE minus champion MAE; positive favours champion",
+    "method": "Two-sided centered paired bootstrap p-value for mean absolute-loss differences; Holm across forest, ordinal, and auxiliary joint MZ diagnostic.",
+    "practical_mae_margin": 0.05
+  },
+  "date": "2026-12-06",
+  "decision_policy": "Retain frozen champion for research in represented contexts if T01 is not red; T02/T03 amber means no demonstrated practical superiority; T05/T06 red precludes unrestricted subgroup sign-off. Never silently replace/refit from test results. Transfer remains research-only. Any remedial model change returns to Develop and requires new independent evidence.",
+  "direction": {
+    "eligible_values": [
+      1,
+      9
+    ],
+    "field": "A173",
+    "increase": 1,
+    "interpretation": "Associational behaviour check; not a causal intervention.",
+    "wrong_way_mean_decrease": 0.05
+  },
+  "expected_counts": {
+    "country_test": 9296,
+    "production_validation": 5007,
+    "same_country_test": 10079,
+    "target_missing": 316,
+    "train": 34740
+  },
+  "features": [
+    "X001",
+    "X003",
+    "X025R",
+    "X028",
+    "X047E_EVS5",
+    "A009",
+    "A165",
+    "A173",
+    "cntry_AN"
+  ],
+  "groups": {
+    "age_bins": [
+      17,
+      29,
+      44,
+      59,
+      81,
+      100
+    ],
+    "age_labels": [
+      "18-29",
+      "30-44",
+      "45-59",
+      "60-81",
+      "82+"
+    ],
+    "fields": [
+      "country",
+      "sex",
+      "age",
+      "education",
+      "employment"
+    ],
+    "intervals": "Pointwise exploratory intervals; no per-group significance claims or post-hoc subgroup search.",
+    "minimum_n": 100,
+    "missing_group": "missing"
+  },
+  "held_out_countries": [
+    "AT",
+    "FR",
+    "GB",
+    "LT",
+    "MK",
+    "RS"
+  ],
+  "inference_audit": {
+    "causal_effect": "Not identified: effect, SE, CI and hidden-confounding robustness value N/A. Proposed trial: randomise employment-programme offers, baseline-unemployed adults 18-64, 12-month A170 primary outcome, no peeking; ITT identifies the offer effect.",
+    "placebo": "Random approximately half-and-half labels within each training country; weighted high-satisfaction gap; software/design check only, not a causal placebo or hidden-confounding test.",
+    "placebo_repetitions": 1000,
+    "scope": "Training-only descriptive estimates from Develop; no predictive ranking of population estimators.",
+    "seed": 42
+  },
+  "models": {
+    "baseline": {
+      "path": "03_assure/frozen/baseline.joblib",
+      "role": "benchmark",
+      "sha256": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1"
+    },
+    "boosting": {
+      "path": "models/evs_v0_1_0.joblib",
+      "role": "champion",
+      "sha256": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6"
+    },
+    "forest": {
+      "path": "03_assure/frozen/forest.joblib",
+      "role": "challenger",
+      "sha256": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593"
+    },
+    "ordinal": {
+      "path": "03_assure/frozen/ordinal.joblib",
+      "role": "challenger",
+      "sha256": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731"
+    }
+  },
+  "mz": {
+    "forecast": "Expected numeric score sum(k*p_k); auxiliary numeric-scale assumption, not the primary median forecast.",
+    "method": "OLS intercept/slope; country-cluster CR1 covariance, t intervals and approximate joint F(2,G-1) test of (0,1)."
+  },
+  "owner": "Filip Karika",
+  "point_rule": "Lower median of predicted 10-category distribution; primary decision loss absolute error.",
+  "primary_scope": "Unweighted EVS-style respondent in the 30 represented training-country contexts, 2017-2021; fixed country mix.",
+  "reference_files": {
+    "02_develop/results/income_sensitivity.json": "d1573118b30037698a569b6c6ee8cf7be269340f9301097edd050abf50c51a53",
+    "02_develop/results/inference.json": "ad789d8d67cc34231ad2a8e0af0db6b7bae1dc43443f1898b27422a405c4202a",
+    "02_develop/results/production_validation.json": "29425f3b9736320ecb810313d96873d7f70e1eb3bd0e4002c2b4b0d28be89170",
+    "02_develop/results/selection.json": "0a2d8a7d78d2340f526e17652691a97bdc24eab39835f22e447a6f24f06c3a5a",
+    "02_develop/results/splits.json": "07fef498050512704e3f84f54a8cbcb3f549caa5b8627d16205bd2f5abb47048"
+  },
+  "registration": "Local protocol and SHA-256 receipt sealed before evaluation. No Git commit or push, as explicitly requested by the student. Local timestamps are not independent third-party registration.",
+  "secondary_losses": [
+    "log_loss",
+    "rps",
+    "high_brier"
+  ],
+  "source": {
+    "path": "data/processed/evs_v5_0.parquet",
+    "sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84"
+  },
+  "split_seed": 42,
+  "stage": "Assure Part I: Backtesting",
+  "target": "A170",
+  "tests": [
+    {
+      "action": "Red: reject predictive-use sign-off; amber: limited benefit; green: baseline benefit established.",
+      "amber": "0.05 <= skill < 0.20",
+      "green": "skill >= 0.20",
+      "id": "T01",
+      "question": "Skill against naive baseline",
+      "red": "skill < 0.05",
+      "statistic": "1 - champion MAE / baseline MAE"
+    },
+    {
+      "action": "Red: recommend review against the frozen challenger; no automatic refitting or replacement.",
+      "amber": "all other cases",
+      "green": "gain >= 0.05 and adjusted p < 0.05",
+      "id": "T02",
+      "question": "Champion versus forest",
+      "red": "gain <= -0.05 and adjusted p < 0.05",
+      "statistic": "paired MAE gain and Holm p"
+    },
+    {
+      "action": "Same as T02; small superiority alone does not establish practical advantage.",
+      "amber": "all other cases",
+      "green": "gain >= 0.05 and adjusted p < 0.05",
+      "id": "T03",
+      "question": "Champion versus ordinal",
+      "red": "gain <= -0.05 and adjusted p < 0.05",
+      "statistic": "paired MAE gain and Holm p"
+    },
+    {
+      "action": "Amber/red: inspect generalisation gap; do not retune against this test.",
+      "amber": "0.10 < degradation <= 0.20",
+      "green": "degradation <= 0.10",
+      "id": "T04",
+      "question": "Winner CV-to-test degradation",
+      "red": "degradation > 0.20",
+      "statistic": "test MAE / selected training-CV MAE - 1"
+    },
+    {
+      "action": "Red: withhold unrestricted use in flagged groups; exploratory group flags are not multiplicity-controlled discoveries.",
+      "amber": "0.30 < gap <= 0.50",
+      "green": "gap <= 0.30",
+      "id": "T05",
+      "question": "Largest subgroup error gap",
+      "red": "gap > 0.50",
+      "statistic": "max eligible subgroup MAE minus overall MAE"
+    },
+    {
+      "action": "Review flagged groups; MZ is a corrected auxiliary diagnostic, not validation of median unbiasedness.",
+      "amber": "0.25 < bias <= 0.50",
+      "green": "bias <= 0.25",
+      "id": "T06",
+      "question": "Largest subgroup mean bias",
+      "red": "bias > 0.50",
+      "statistic": "max absolute mean(y - expected numeric score), eligible groups"
+    },
+    {
+      "action": "Amber/red: investigate response behaviour in Part III; no monotonic constraints fitted after testing.",
+      "amber": "0.05 < fraction <= 0.15",
+      "green": "fraction <= 0.05",
+      "id": "T07",
+      "question": "Wrong-way response to control +1",
+      "red": "fraction > 0.15",
+      "statistic": "fraction with expected score decreasing by more than 0.05"
+    },
+    {
+      "action": "No public release to unseen countries; red limits transfer and does not by itself reject same-country use.",
+      "amber": "0.10 < degradation <= 0.20",
+      "green": "degradation <= 0.10",
+      "id": "T08",
+      "question": "Country-transfer degradation",
+      "red": "degradation > 0.20",
+      "statistic": "held-country champion MAE / same-country champion MAE - 1"
+    }
+  ],
+  "transfer_scope": "Secondary diagnostic for six held-out country contexts; no extension of public country support.",
+  "version": 1
+}

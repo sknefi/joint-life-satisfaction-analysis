@@ -1,0 +1,18 @@
+{
+  "aggregate_sha256": {
+    "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+    "03_assure/results/candidate_country_intervals.csv": "950dfceb21792fa292973b0908507c64ff6ccc2d7e6a92f9be2026829c588c1b",
+    "03_assure/results/errors_by_actual_score.csv": "59fac1a90983c8dedbd23c9e5ba4bf99e851713e6f838984ea66b666eaa65a10",
+    "03_assure/results/metrics.csv": "7e20c8606e82919b1f87aa5b0b6ae58065c7aa611d42d1eb1e32620e8160546c",
+    "03_assure/results/quality_checks.json": "c744df7c73e57cf23e6fe10c9aff890e1da47a37f4773bd3ce01db68ff6f52bf",
+    "03_assure/results/subgroups.csv": "4f76e16c13b5728278a8ca5a73c790819f9fcba50b4bfb55e0d99e77daafcab1",
+    "03_assure/results/test_register.csv": "d8539d7c6e07078d3a94aee24027b28cd21d7f2ed14cbaa5598cd01e90b2b786"
+  },
+  "candidate_country_interval_rows": 120,
+  "postprocessing": "Planned descriptive country intervals completed from sealed predictions; no source-survey access, new hypotheses, model fitting or decision changes.",
+  "primary_cases": 10079,
+  "probability_and_metric_parity_max_difference": 1.3877787807814457e-17,
+  "test_sets_disjoint": true,
+  "transfer_cases": 9296,
+  "verified_at_utc": "2026-12-06T16:24:09.299501+00:00"
+}

@@ -1,6 +1,6 @@
 # Semester project: EVS life satisfaction analysis
 
-This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop now include implemented analysis and PDF reports. Assure and Operate remain future stages.
+This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop now include implemented analysis and PDF reports. Assure Part I adds frozen-model backtesting; Assure Parts II/III and Operate remain subsequent stages.
 
 The project uses the EVS portion of the joint file, with fieldwork during 2017-2021, as its primary analytical sample. The current research question is:
 
@@ -126,8 +126,8 @@ The frozen choice is histogram gradient boosting, trained on **34,740** cases.
 Five-fold **training-only** CV MAEs are baseline **1.565**, ordinal **1.255**,
 random forest **1.250**, and boosting **1.225**. The 5,007-case production
 validation gives boosting MAE **1.213** after selection was frozen. These are
-not final Assure test results: 10,079 same-country and 9,296 held-out-country
-prediction-test cases remain reserved.
+not final Assure test results. Develop reserved 10,079 same-country and 9,296
+held-out-country cases; Assure Part I now evaluates them as described below.
 
 Primary predictors exclude happiness. Adding that near-proxy gives CV MAE
 1.102; using only demographic/economic inputs gives 1.447 with the frozen
@@ -390,5 +390,28 @@ The strictly demographic benchmark (sex/age/education plus country) has CV MAE
 Full 1-10 distributions, weighted medians, thresholds 7 and 8, and country-level
 training OOF calibration are saved as aggregate diagnostics. Both reported
 income/employment contrast directions persist under the alternate threshold and
-median, although gap sizes differ. Final-test and later-wave validation remain
-future evaluation; none is claimed complete in Develop.
+median, although gap sizes differ. Final tests were not evaluated in Develop; see Assure Part I below for their
+subsequent evaluation. Later-wave validation remains future work.
+
+## Assure Part I: backtesting
+
+The frozen-model evaluation is documented in [03_assure/README.md](03_assure/README.md).
+It uses a separate Python 3.12.14 environment and does not change the Develop
+model or reports. Run `make assure-setup`, `make assure-check`, `make assure-seal`,
+`make assure-backtest`, `make assure-verify`, then `make assure-report` from the project root.
+The survey data are required for backtesting, but not for synthetic tests or
+rendering the report from saved aggregate results. The fixed plan, original
+challengers, aggregate results and PDF are under `03_assure/`. Respondent-level
+predictions and local run receipts stay in ignored `03_assure/local/`.
+The protocol is registered locally before evaluation; no Git commit or push
+is performed. Parts II and III remain subsequent work.
+
+### Part I decision
+
+The primary frozen boosting model has MAE 1.229 (22.58% improvement over the
+median baseline). Its MAE gains over forest and ordinal are statistically
+supported but below the declared 0.05-point practical margin. The subgroup gate
+is red, especially in Georgia and Albania. Keep it as a bounded historical
+research reference; unrestricted subgroup use is not signed off. Mean-score
+calibration also shows a significant auxiliary MZ discrepancy. No model was
+retrained or automatically replaced. No later-wave validation is claimed.

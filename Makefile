@@ -51,6 +51,12 @@ help:
 	@echo "  make package  Build wheel and source distribution"
 	@echo "  make audit-supplements  Training-only loss and three-seed diagnostics"
 	@echo "  make submission  Assemble a data-free submission ZIP"
+	@echo "  make assure-setup  Prepare separate Python 3.12 assurance environment"
+	@echo "  make assure-check  Run synthetic assurance and existing tests"
+	@echo "  make assure-seal  Seal the protocol before test access"
+	@echo "  make assure-backtest  Evaluate frozen candidates or reuse sealed results"
+	@echo "  make assure-verify  Verify saved probabilities and country intervals"
+	@echo "  make assure-report  Build Part I PDF from aggregates"
 
 $(PYTHON):
 	$(PYTHON_BASE) -m venv $(patsubst %/bin/python,%,$(PYTHON))
@@ -86,3 +92,27 @@ package: $(REQUIREMENTS_STAMP)
 
 submission: package
 	@$(PYTHON) scripts/build_submission.py
+
+# Assure uses a separate Python 3.12 environment; Develop commands are unchanged.
+ASSURE_PYTHON ?= .venv-assure/bin/python
+.PHONY: assure-setup assure-seal assure-check assure-backtest assure-verify assure-report
+
+assure-setup:
+	python3.12 -m venv .venv-assure
+	$(ASSURE_PYTHON) -m pip install -r requirements-assure-lock.txt
+	$(ASSURE_PYTHON) -m pip install --no-build-isolation --no-deps -e .
+
+assure-seal:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=4 $(ASSURE_PYTHON) scripts/run_assure_backtest.py --root . --seal-only
+
+assure-check:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=4 $(ASSURE_PYTHON) -m unittest discover -s tests -p 'test_*.py'
+
+assure-backtest:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=4 $(ASSURE_PYTHON) scripts/run_assure_backtest.py --root .
+
+assure-report:
+	@PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib $(ASSURE_PYTHON) scripts/build_assure_reports.py
+
+assure-verify:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(ASSURE_PYTHON) scripts/verify_assure.py

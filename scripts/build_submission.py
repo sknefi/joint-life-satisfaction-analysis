@@ -15,12 +15,15 @@ archive = folder / f'filip_karika_develop_v{__version__}.zip'
 prefix = f'evs-develop-v{__version__}'
 files = set()
 for name in ('.gitattributes', '.gitignore', 'Makefile', 'README.md', 'pyproject.toml', 'requirements.txt',
-             'requirements-lock.txt', 'requirements-model-lock.txt', 'data/README.md', '02_develop/SUBJECT_COMPLIANCE.md', '02_develop/DEFINE_TO_DEVELOP.md'):
+             'requirements-lock.txt', 'requirements-model-lock.txt', 'requirements-assure-lock.txt', '03_assure/README.md', 'data/README.md', '02_develop/SUBJECT_COMPLIANCE.md', '02_develop/DEFINE_TO_DEVELOP.md'):
     files.add(ROOT / name)
 for pattern in ('src/**/*.py', 'scripts/*.py', 'tests/*.py', '.github/workflows/*.yml',
                 'examples/*.csv', 'models/*', 'notebooks/*.ipynb', '02_develop/report/*.md',
                 '02_develop/results/*.json', '02_develop/results/*.csv',
-                '02_develop/figures/*.png', '02_develop/output/*.pdf'):
+                '02_develop/figures/*.png', '02_develop/output/*.pdf',
+                '03_assure/protocol/*', '03_assure/frozen/*', '03_assure/results/*.json',
+                '03_assure/results/*.csv', '03_assure/report/*.md', '03_assure/figures/*.png',
+                '03_assure/output/*.pdf'):
     files.update(p for p in ROOT.glob(pattern) if p.is_file())
 wheel = ROOT / f'dist/evs_life_satisfaction-{__version__}-py3-none-any.whl'
 if not wheel.is_file():

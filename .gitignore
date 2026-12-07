@@ -37,3 +37,8 @@ data/processed/*.metadata.json
 !03_assure/subject/model_assurance_report_part1_backtesting.pdf
 !03_assure/subject/model_assurance_report_part2_uncertainty.pdf
 !03_assure/subject/model_assurance_report_part3_stress.pdf
+
+# Assure runtime and private respondent-level evaluation files.
+.venv-assure/
+03_assure/local/
+!03_assure/output/filip_karika_model_assurance_report_part_1.pdf
