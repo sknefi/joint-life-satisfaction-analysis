@@ -1,0 +1,431 @@
+{
+  "disagreement": [
+    {
+      "different_fraction": 0.26312134140291693,
+      "mean_absolute_median_difference": 0.2816747693223534,
+      "model": "forest",
+      "n": 10079
+    },
+    {
+      "different_fraction": 0.3330687568211132,
+      "mean_absolute_median_difference": 0.35529318384760394,
+      "model": "ordinal",
+      "n": 10079
+    }
+  ],
+  "groups": {
+    "AL": {
+      "brier": {
+        "estimate": 0.2098052832681148,
+        "interval": [
+          0.1850708799738437,
+          0.2368069702932695
+        ]
+      },
+      "countries": 1,
+      "coverage": {
+        "estimate": 0.9657534246575342,
+        "interval": [
+          0.9417808219178082,
+          0.9863013698630136
+        ]
+      },
+      "ece": {
+        "estimate": 0.09094517431956116,
+        "interval": [
+          0.06812861561628225,
+          0.15203524988154232
+        ]
+      },
+      "high_gap": {
+        "estimate": -0.004464720063188682,
+        "interval": [
+          -0.05794475144427093,
+          0.04865522969459829
+        ]
+      },
+      "log_loss": {
+        "estimate": 1.9947000188542585,
+        "interval": [
+          1.8941907964090945,
+          2.1052765833510163
+        ]
+      },
+      "macro_class_ece": 0.023886948397939357,
+      "model_mass": {
+        "estimate": 0.9711185101051102,
+        "interval": [
+          0.9692755578117017,
+          0.9730672048946121
+        ]
+      },
+      "n": 292,
+      "observed_high": {
+        "estimate": 0.6712328767123288,
+        "interval": [
+          0.6164383561643836,
+          0.726027397260274
+        ]
+      },
+      "predicted_high": {
+        "estimate": 0.6756975967755174,
+        "interval": [
+          0.6525437928554225,
+          0.6974798544630291
+        ]
+      },
+      "rps": {
+        "estimate": 0.14124979076920965,
+        "interval": [
+          0.12833187596105747,
+          0.15475252721114635
+        ]
+      },
+      "span": {
+        "estimate": 6.517123287671233,
+        "interval": [
+          6.332106164383562,
+          6.722688356164383
+        ]
+      }
+    },
+    "GE": {
+      "brier": {
+        "estimate": 0.2309186889865181,
+        "interval": [
+          0.21376077088887702,
+          0.24883573696980044
+        ]
+      },
+      "countries": 1,
+      "coverage": {
+        "estimate": 0.9545454545454546,
+        "interval": [
+          0.9340909090909091,
+          0.9727272727272728
+        ]
+      },
+      "ece": {
+        "estimate": 0.07238814697158137,
+        "interval": [
+          0.05185629144027979,
+          0.12492418502294614
+        ]
+      },
+      "high_gap": {
+        "estimate": -0.03359364216791346,
+        "interval": [
+          -0.0790489361893909,
+          0.011272222747579507
+        ]
+      },
+      "log_loss": {
+        "estimate": 2.0644541149034747,
+        "interval": [
+          1.9818524311768297,
+          2.1466988768420485
+        ]
+      },
+      "macro_class_ece": 0.019448513020623254,
+      "model_mass": {
+        "estimate": 0.9817841205165302,
+        "interval": [
+          0.9800725667031399,
+          0.9836196334867512
+        ]
+      },
+      "n": 440,
+      "observed_high": {
+        "estimate": 0.5159090909090909,
+        "interval": [
+          0.4703977272727273,
+          0.5636363636363636
+        ]
+      },
+      "predicted_high": {
+        "estimate": 0.5495027330770044,
+        "interval": [
+          0.530875613408004,
+          0.5692154265793207
+        ]
+      },
+      "rps": {
+        "estimate": 0.16608438395826153,
+        "interval": [
+          0.15436951958008038,
+          0.17796026251582597
+        ]
+      },
+      "span": {
+        "estimate": 7.720454545454546,
+        "interval": [
+          7.574943181818182,
+          7.865909090909091
+        ]
+      }
+    },
+    "country_test": {
+      "brier": {
+        "estimate": 0.1464933300446344,
+        "interval": [
+          0.14241855145582383,
+          0.1505125900171739
+        ]
+      },
+      "countries": 6,
+      "coverage": {
+        "estimate": 0.9635327022375215,
+        "interval": [
+          0.9597676419965576,
+          0.967512908777969
+        ]
+      },
+      "ece": {
+        "estimate": 0.021258504174363306,
+        "interval": [
+          0.017222483305186814,
+          0.03031383615069467
+        ]
+      },
+      "high_gap": {
+        "estimate": -0.012887321752358363,
+        "interval": [
+          -0.020503210828805338,
+          -0.005162480723767475
+        ]
+      },
+      "log_loss": {
+        "estimate": 1.7240705278791533,
+        "interval": [
+          1.7071296472756434,
+          1.7404742607362762
+        ]
+      },
+      "macro_class_ece": 0.008773946383472158,
+      "model_mass": {
+        "estimate": 0.9599628437270914,
+        "interval": [
+          0.9595856710240707,
+          0.9603475635465065
+        ]
+      },
+      "n": 9296,
+      "observed_high": {
+        "estimate": 0.7280550774526678,
+        "interval": [
+          0.7184810671256454,
+          0.7366636187607573
+        ]
+      },
+      "predicted_high": {
+        "estimate": 0.7409423992050262,
+        "interval": [
+          0.7365682003256689,
+          0.7449464890264884
+        ]
+      },
+      "rps": {
+        "estimate": 0.09377908673597725,
+        "interval": [
+          0.09203137682594092,
+          0.09555228309590783
+        ]
+      },
+      "span": {
+        "estimate": 5.235692771084337,
+        "interval": [
+          5.207715684165233,
+          5.264307228915663
+        ]
+      }
+    },
+    "same_country_test": {
+      "brier": {
+        "estimate": 0.14671694864660773,
+        "interval": [
+          0.1430318313461696,
+          0.15035821189047235
+        ]
+      },
+      "countries": 30,
+      "coverage": {
+        "estimate": 0.9648774680027781,
+        "interval": [
+          0.9613056850878063,
+          0.9683525151304693
+        ]
+      },
+      "ece": {
+        "estimate": 0.015843828069996096,
+        "interval": [
+          0.012415843436954843,
+          0.02411189708403592
+        ]
+      },
+      "high_gap": {
+        "estimate": -0.00018095282231194446,
+        "interval": [
+          -0.007991363352916434,
+          0.007422344088680093
+        ]
+      },
+      "log_loss": {
+        "estimate": 1.7199340589527883,
+        "interval": [
+          1.704405014283737,
+          1.735745133676501
+        ]
+      },
+      "macro_class_ece": 0.004265823275421332,
+      "model_mass": {
+        "estimate": 0.9601975430800573,
+        "interval": [
+          0.9598260216626328,
+          0.9605717164467608
+        ]
+      },
+      "n": 10079,
+      "observed_high": {
+        "estimate": 0.7209048516717929,
+        "interval": [
+          0.7121713463637265,
+          0.729437444190892
+        ]
+      },
+      "predicted_high": {
+        "estimate": 0.7210858044941048,
+        "interval": [
+          0.7172157808836486,
+          0.7246813360500409
+        ]
+      },
+      "rps": {
+        "estimate": 0.0969789318009854,
+        "interval": [
+          0.09521646163353152,
+          0.09877689163679618
+        ]
+      },
+      "span": {
+        "estimate": 5.312332572675861,
+        "interval": [
+          5.28623871415815,
+          5.339128385752555
+        ]
+      }
+    }
+  },
+  "identity": {
+    "code_sha256": "db72857239bfe7965b67016839da7252dfdbd7b5e979662e93414a6ca3ddb3b6",
+    "inputs": {
+      "03_assure/frozen/baseline.joblib": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1",
+      "03_assure/frozen/forest.joblib": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593",
+      "03_assure/frozen/ordinal.joblib": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731",
+      "03_assure/local/country_test_predictions.npz": "9225ecbb9daea53a142b065a221a6b9193a1b2541586e4a8ced32bec344fd48f",
+      "03_assure/local/same_country_test_predictions.npz": "e002224cc9b72fbdd044927af04fa291cc7a1136b12a55e9b5e83e71066ff249",
+      "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+      "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+      "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6"
+    },
+    "plan_sha256": "d31daff681a96fcea685eb1986f7589eab69323129db16d4c2a839c686c02041",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "inference_reference": {
+    "analysis_n": 34740,
+    "analysis_partition": "train only",
+    "bootstrap_repetitions": 1000,
+    "contrasts": [
+      {
+        "causal": false,
+        "ci_high": 0.36132173025826836,
+        "ci_low": 0.3218109493551613,
+        "contrast": "income_high_minus_low",
+        "estimate": 0.34239573320850347,
+        "standard_error": 0.00989458468979379
+      },
+      {
+        "causal": false,
+        "ci_high": 0.21219829930707634,
+        "ci_low": 0.16222403378023914,
+        "contrast": "paid_minus_unemployed",
+        "estimate": 0.18667629696332155,
+        "standard_error": 0.012510293905958777
+      }
+    ],
+    "excluded_countries": [
+      "AT",
+      "FR",
+      "GB",
+      "LT",
+      "MK",
+      "RS"
+    ],
+    "interval_method": "percentile iid respondent bootstrap within fixed countries; approximate, not full survey-design intervals",
+    "limitations": "No definitive PSU/stratum identifiers; within-country cluster dependence, nonresponse and measurement bias are not repaired.",
+    "missing_income_fraction": 0.1470439785995491,
+    "overall": [
+      {
+        "ci_high": 0.7301381692573402,
+        "ci_low": 0.721558002302821,
+        "effective_n": 34740.0,
+        "estimate": 0.7257340241796201,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.0022156626144495613,
+        "suppressed": false,
+        "value": "unweighted"
+      },
+      {
+        "ci_high": 0.7177208769742642,
+        "ci_low": 0.7060407178325707,
+        "effective_n": 22271.986687342353,
+        "estimate": 0.7117644573478855,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.0029862171227621878,
+        "suppressed": false,
+        "value": "equal_country"
+      },
+      {
+        "ci_high": 0.6842360668192254,
+        "ci_low": 0.6593625932668256,
+        "effective_n": 5663.232419842534,
+        "estimate": 0.6714149353585919,
+        "kind": "overall",
+        "n": 34740,
+        "standard_error": 0.006399284195367233,
+        "suppressed": false,
+        "value": "population"
+      }
+    ],
+    "population_scope": "30 training-country EVS populations, private-household adults, 2017-2021; conditional on target-response assumptions",
+    "seed": 42,
+    "source_parquet_sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+    "split_probability_max": 0.7,
+    "split_probability_min": 0.5,
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "weight_rule": "gwght / P(train | country, A170); multiply by country-size factor for pooling"
+  },
+  "interpretation": {
+    "follow_up": "Georgia and Albania selected after Part I; exploratory.",
+    "intervals": "Approximate; unavailable survey PSUs/strata and hidden dependence are not accounted for. Describes test-population performance conditional on the frozen model, not uncertainty in fitted parameters.",
+    "no_new_holdout": "Follow-up of completed Part I, not an independent unseen test. No fitting, recalibration, model replacement or new prediction calls.",
+    "prediction_range": "One new ordinal answer, not a confidence interval for a mean. Model-based; not conformal. Discreteness can exceed nominal model mass. No coverage guarantee and no adjustment after evaluation."
+  }
+}

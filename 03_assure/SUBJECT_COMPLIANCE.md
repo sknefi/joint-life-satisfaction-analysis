@@ -1,6 +1,6 @@
-# Assure Part I: requirement-to-evidence map
+# Assure: requirement-to-evidence map
 
-This covers Part I only. Parts II/III are subsequent work. The original model,
+This covers Parts I/II. Part III is subsequent work. The original model,
 Define/Develop reports, data and results remain unchanged.
 
 | Assignment requirement | Evidence / qualification |
@@ -35,3 +35,20 @@ probabilities rather than reopening the source survey; it checks all metrics and
 completes the already planned candidate-country intervals. It does not alter any
 model, rule, test case, p-value or decision. Aggregate files are distributable;
 respondent IDs, labels and probability arrays remain in ignored local/.
+
+## Part II: Uncertainty
+
+| Assignment requirement | Evidence / qualification |
+|---|---|
+| Show the champion's uncertainty | Frozen boosting score probabilities and inclusive 5th-95th percentile prediction ranges from saved Part I predictions; no fitting or recalibration. |
+| Classifier probabilities checked on held-out data | Fixed ten-bin high-satisfaction reliability chart/ECE and all ten one-vs-rest class calibration tables. The completed Part I holdouts are reused transparently, not presented as a fresh independent test. |
+| Say what an interval covers | Model-based nominal 90% range covers one ordinal answer, not a population mean. Its model mass can exceed 90% because scores are discrete; no conformal or guaranteed-coverage claim. |
+| Check empirical coverage if possible | Actual coverage, 95% bootstrap interval, average range span and model mass for primary, transfer and exploratory GE/AL cases in results/part2/summary.csv. Main coverage 96.49%, mean span 5.31; broad ranges explicitly limit precision. |
+| Optional model uncertainty | Same-case median forecast disagreement: boosting versus original forest/ordinal, without selecting a new champion. No refit/parameter-uncertainty claim. |
+| Inferential or causal effect interval | Existing training-only high/low-income and paid/unemployed descriptive gap CIs carried forward unchanged. Causal employment effect and CI unavailable because not identified, not estimated as zero. |
+| Short report | One English PDF page including one two-panel figure, a compact table and brief explanations. No administrative Git notes or timestamps in the visible report. |
+| Reproduce the numbers | scripts/run_assure_uncertainty.py; src/evs_assure/uncertainty/; fixed protocol/part2_plan.json; aggregate input/output manifest. make assure-uncertainty-report rebuilds the PDF without private arrays. |
+| Honest uncertainty limitations | 2,000 paired iid-within-country resamples; pointwise approximate intervals conditional on frozen model, no full survey-design or model-parameter uncertainty. ECE bin/sample dependence and post-Part-I subgroup selection stated. |
+
+The new files do not change the frozen Part I evaluation code or existing
+Define/Develop/Part I models, results, protocols, figures or PDFs.

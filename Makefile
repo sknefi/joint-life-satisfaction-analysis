@@ -57,6 +57,8 @@ help:
 	@echo "  make assure-backtest  Evaluate frozen candidates or reuse sealed results"
 	@echo "  make assure-verify  Verify saved probabilities and country intervals"
 	@echo "  make assure-report  Build Part I PDF from aggregates"
+	@echo "  make assure-uncertainty  Check uncertainty from saved Part I predictions"
+	@echo "  make assure-uncertainty-report  Build Part II PDF from aggregates"
 
 $(PYTHON):
 	$(PYTHON_BASE) -m venv $(patsubst %/bin/python,%,$(PYTHON))
@@ -95,7 +97,7 @@ submission: package
 
 # Assure uses a separate Python 3.12 environment; Develop commands are unchanged.
 ASSURE_PYTHON ?= .venv-assure/bin/python
-.PHONY: assure-setup assure-seal assure-check assure-backtest assure-verify assure-report
+.PHONY: assure-setup assure-seal assure-check assure-backtest assure-verify assure-report assure-uncertainty assure-uncertainty-report
 
 assure-setup:
 	python3.12 -m venv .venv-assure
@@ -116,3 +118,9 @@ assure-report:
 
 assure-verify:
 	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(ASSURE_PYTHON) scripts/verify_assure.py
+
+assure-uncertainty:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(ASSURE_PYTHON) scripts/run_assure_uncertainty.py --root .
+
+assure-uncertainty-report:
+	@PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib $(ASSURE_PYTHON) scripts/build_assure_uncertainty_report.py

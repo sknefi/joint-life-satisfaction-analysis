@@ -1,0 +1,75 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "limitation": "Approximate; unavailable survey PSUs/strata and hidden dependence are not accounted for. Describes test-population performance conditional on the frozen model, not uncertainty in fitted parameters.",
+    "method": "Paired iid row resampling within each country, country counts fixed; percentile intervals. Reliability-band intervals are pointwise observed-frequency intervals in fixed bins, not simultaneous confidence bands. No refitting.",
+    "repetitions": 2000
+  },
+  "calibration": {
+    "bin_edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "bin_rule": "[lower, upper), with 1 included in the last bin",
+    "ece": "Sum of bin count / n times absolute observed minus predicted frequency; include every nonempty bin. Descriptive, bin-dependent and finite-sample biased; no pass/fail threshold.",
+    "minimum_chart_bin_n": 30,
+    "multiclass": "One-vs-rest reliability and ECE for all ten scores; arithmetic macro ECE. Point summaries only."
+  },
+  "champion": "boosting",
+  "follow_up": {
+    "AL": {
+      "reason": "High MAE in Part I; exploratory follow-up selected after Part I.",
+      "seed": 45
+    },
+    "GE": {
+      "reason": "High MAE in Part I; exploratory follow-up selected after Part I.",
+      "seed": 44
+    }
+  },
+  "inference": "Carry forward existing training-only descriptive gap CIs; causal employment effect and its CI remain unidentified.",
+  "inputs": {
+    "03_assure/frozen/baseline.joblib": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1",
+    "03_assure/frozen/forest.joblib": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593",
+    "03_assure/frozen/ordinal.joblib": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731",
+    "03_assure/local/country_test_predictions.npz": "9225ecbb9daea53a142b065a221a6b9193a1b2541586e4a8ced32bec344fd48f",
+    "03_assure/local/same_country_test_predictions.npz": "e002224cc9b72fbdd044927af04fa291cc7a1136b12a55e9b5e83e71066ff249",
+    "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+    "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+    "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6"
+  },
+  "model_uncertainty": "Mean absolute difference between champion and each challenger median on the same primary cases; no parameter uncertainty or coverage claim.",
+  "output": "Aggregates only in 03_assure/results/part2; private input arrays remain ignored.",
+  "owner": "Filip Karika",
+  "part": 2,
+  "partitions": {
+    "country_test": {
+      "n": 9296,
+      "seed": 43
+    },
+    "same_country_test": {
+      "n": 10079,
+      "seed": 42
+    }
+  },
+  "prediction_range": {
+    "lower_quantile": 0.05,
+    "meaning": "One new ordinal answer, not a confidence interval for a mean. Model-based; not conformal. Discreteness can exceed nominal model mass. No coverage guarantee and no adjustment after evaluation.",
+    "nominal": 0.9,
+    "rule": "Inclusive smallest class with cumulative probability >= quantile; verify observed coverage, mean upper-minus-lower span and mean model mass.",
+    "upper_quantile": 0.95
+  },
+  "primary_event": "A170 >= 7",
+  "scope": "Follow-up of completed Part I, not an independent unseen test. No fitting, recalibration, model replacement or new prediction calls.",
+  "target": "A170, integer scores 1-10",
+  "title": "Uncertainty of the frozen champion",
+  "weighting": "Equal respondent weight, matching Part I prediction evaluation; fixed country counts."
+}

@@ -42,3 +42,4 @@ data/processed/*.metadata.json
 .venv-assure/
 03_assure/local/
 !03_assure/output/filip_karika_model_assurance_report_part_1.pdf
+!03_assure/output/filip_karika_model_assurance_report_part_2.pdf

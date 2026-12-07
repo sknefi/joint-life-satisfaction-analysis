@@ -1,6 +1,6 @@
 # Semester project: EVS life satisfaction analysis
 
-This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop now include implemented analysis and PDF reports. Assure Part I adds frozen-model backtesting; Assure Parts II/III and Operate remain subsequent stages.
+This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop include implemented analysis and PDF reports. Assure Parts I/II add frozen-model backtesting and uncertainty checks; Assure Part III and Operate remain subsequent stages.
 
 The project uses the EVS portion of the joint file, with fieldwork during 2017-2021, as its primary analytical sample. The current research question is:
 
@@ -233,7 +233,7 @@ The joint CSV remains the only source of truth. `make data` creates an EVS-only 
 │   ├── results/                  # Aggregate analysis results
 │   ├── local/                    # Local checkpoints; not distributed
 │   └── output/                   # Three Develop PDFs
-├── 03_assure/                    # Future evaluation stage
+├── 03_assure/                    # Frozen backtesting and uncertainty checks
 ├── 04_operate/                   # Future operation stage
 ├── data/
 │   ├── raw/                      # Original dataset; obtain separately
@@ -404,7 +404,7 @@ rendering the report from saved aggregate results. The fixed plan, original
 challengers, aggregate results and PDF are under `03_assure/`. Respondent-level
 predictions and local run receipts stay in ignored `03_assure/local/`.
 The protocol is registered locally before evaluation; no Git commit or push
-is performed. Parts II and III remain subsequent work.
+is performed. Part II follows below; Part III remains subsequent work.
 
 ### Part I decision
 
@@ -415,3 +415,28 @@ is red, especially in Georgia and Albania. Keep it as a bounded historical
 research reference; unrestricted subgroup use is not signed off. Mean-score
 calibration also shows a significant auxiliary MZ discrepancy. No model was
 retrained or automatically replaced. No later-wave validation is claimed.
+
+## Assure Part II: uncertainty
+
+The model gives probabilities for scores 1-10, not just one predicted score.
+Part II checks whether these probabilities match observed answers, and how
+often the actual answer lies inside the model's nominal 90% prediction range.
+It uses the saved Part I predictions; it never fits or changes the model.
+
+```bash
+make assure-uncertainty
+make assure-uncertainty-report
+```
+
+Use the same `.venv-assure` environment as Part I. The first command requires
+the private prediction files already created by `make assure-backtest` in
+`03_assure/local/`. They are not included in Git or the submission ZIP.
+The second command needs only the public aggregate results, so the teacher can
+rebuild the PDF without downloading respondent data.
+
+The one-page PDF is in `03_assure/output/`; calibration tables and range-coverage
+results are in `03_assure/results/part2/`. Full method and input requirements are
+in [03_assure/README.md](03_assure/README.md). A prediction range covers one
+person's answer, not the population mean, and does not guarantee that person's
+outcome. The broad ranges and weaker Georgia/Albania results preserve the
+research-use limits from Part I.

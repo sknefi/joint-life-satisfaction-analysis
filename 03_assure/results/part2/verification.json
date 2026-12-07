@@ -1,0 +1,21 @@
+{
+  "documented_commands_passed": true,
+  "independent_groups_verified": [
+    "same_country_test",
+    "GE",
+    "AL",
+    "country_test"
+  ],
+  "pdf_byte_reproducible": true,
+  "pdf_pages": 1,
+  "pdf_sha256": "a9b7d3fcb968887346de3960520a89b4e69ad6058b26f4d03aaeba01d863579b",
+  "pdf_visually_reviewed": true,
+  "protected_artifacts_unchanged": 96,
+  "synthetic_tests": 35,
+  "verified_metrics": [
+    "ece",
+    "coverage",
+    "mean_range_span",
+    "brier"
+  ]
+}

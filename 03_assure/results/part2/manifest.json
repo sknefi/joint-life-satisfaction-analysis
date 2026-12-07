@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "code_sha256": "db72857239bfe7965b67016839da7252dfdbd7b5e979662e93414a6ca3ddb3b6",
+    "inputs": {
+      "03_assure/frozen/baseline.joblib": "dcc1ff07bf1d713274860f37d04be363f945def38a65fc21e555c1fac93506b1",
+      "03_assure/frozen/forest.joblib": "0e70b295c4d5fc3dcb4a4c8817981b6740f08d0a5375b6beec12d08dc21fd593",
+      "03_assure/frozen/ordinal.joblib": "2567a5ed1cc2e7db812c5a6b9cf3c09544b1f7a8b25eed77afa115ee6cba1731",
+      "03_assure/local/country_test_predictions.npz": "9225ecbb9daea53a142b065a221a6b9193a1b2541586e4a8ced32bec344fd48f",
+      "03_assure/local/same_country_test_predictions.npz": "e002224cc9b72fbdd044927af04fa291cc7a1136b12a55e9b5e83e71066ff249",
+      "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+      "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+      "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6"
+    },
+    "plan_sha256": "d31daff681a96fcea685eb1986f7589eab69323129db16d4c2a839c686c02041",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "outputs": {
+    "calibration_bins.csv": "9706815781581148afb99305b2294b21e06a32be923df4089e0db90ac8de3d86",
+    "class_bins.csv": "2b08c5dc15c177e6e844bcfe99ad47030477cf6243c1e4ce46c66de1d20e2432",
+    "class_calibration.csv": "8931504e055c0f5543930ffe801b255af8e032e39976e1ad53332646cb71ad35",
+    "model_disagreement.csv": "8161a42dc1195cc75c4c72820c6fb345aaa60f3a443b82bca83a1c097037978d",
+    "summary.csv": "66c127674311b4ab2ddd0f2a3325806b5d602b8ec77e3a465708db453dd48b46",
+    "uncertainty.json": "d9c404d489bf49a779725a59c2234f4149d228b8fab4d58671e12e8567ee7ae1"
+  }
+}
