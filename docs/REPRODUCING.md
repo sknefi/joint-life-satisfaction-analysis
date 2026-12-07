@@ -30,6 +30,15 @@ The Develop report builder also reads saved aggregates:
 PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib .venv-assure/bin/python scripts/build_develop_reports.py
 ```
 
+This creates the current Develop PDFs in `02_develop/output/` (2 / 2 / 1 pages),
+their Markdown sources in `02_develop/report/`, and the Part II plot
+`02_develop/figures/cv_curve_readable.png`. The earlier PDFs under
+`02_develop/output/archived/` and the old `cv_curve.png` are preserved.
+Use `--part 1`, `--part 2` or `--part 3` to rebuild only one part.
+
+The command does not merge reports into `filip_karika_complete_report.pdf`.
+That full hand-in PDF must be assembled separately from the chosen final parts.
+
 Define's original LaTeX sources are in `01_define/report/`; its submitted PDFs
 are separate. The commands above do not rebuild or revise Define.
 
@@ -130,3 +139,6 @@ then run `.venv-assure/bin/python -m build --no-isolation` followed by
 `.venv-assure/bin/python scripts/build_submission.py`. The ZIP includes the
 guides, code, frozen model files, Develop/Assure PDFs and wheel. It excludes
 survey records, private checkpoints, Git history and environments.
+Develop PDFs are taken directly from `02_develop/output/`; its `archived/`
+subdirectory is excluded. Rebuild the ZIP after changing reports or guides;
+an existing ZIP does not update automatically.

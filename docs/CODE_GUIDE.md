@@ -48,6 +48,18 @@ numbers, `report/` holds readable report sources and `output/` holds PDFs.
 `local/` means private working files such as respondent IDs and predictions;
 these are excluded from Git. A `protocol/` records the fixed evaluation rules.
 
+For Develop, use these current paths:
+
+```text
+02_develop/output/                         Current PDFs (2 / 2 / 1 pages)
+02_develop/output/archived/                Earlier PDFs; excluded from the ZIP
+02_develop/report/                         Current generated Markdown sources
+02_develop/figures/cv_curve_readable.png    Current Part II validation curve
+```
+
+The older `cv_curve.png` remains as a historical figure. New reports use
+`cv_curve_readable.png`.
+
 ## Read the model code in this order
 
 | Step | File | What to look for |
@@ -83,6 +95,11 @@ the fitted encoder and estimator, plus metadata.
 The small `scripts/run_assure_*.py` files are entry points. Follow their imports
 into `src/evs_assure/` for the actual calculations. Report-building scripts turn
 saved numbers into text, tables and figures; they do not train models.
+
+In `build_develop_reports.py`, `part_one()`, `part_two()` and `part_three()`
+assemble each report. `render()` writes the PDF and Markdown; `figures()` draws
+the current CV curve from `02_develop/results/trials.json`. The archive is not
+rewritten by this script.
 
 ## Recognise the file types
 

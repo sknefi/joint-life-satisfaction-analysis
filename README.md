@@ -22,6 +22,11 @@ these steps. No website, hosting or deployment is involved.
 | Assure II | Are its probabilities and uncertainty ranges useful? | [PDF](03_assure/output/filip_karika_model_assurance_report_part_2.pdf) |
 | Assure III | Where does it stop being trustworthy? | [PDF](03_assure/output/filip_karika_model_assurance_report_part_3.pdf) |
 
+The Develop links open the current, shorter versions: **2 / 2 / 1 pages**.
+Earlier versions are kept in `02_develop/output/archived/` in the repository;
+the submission ZIP includes only the current Develop PDFs. Rebuilding individual
+reports does not update a separately merged full report.
+
 The source contains **59,438 EVS respondents in 36 countries**, surveyed in
 2017-2021. The model was trained on **34,740 people in 30 countries**. Six other
 countries were held out. Operate is a later course stage.
