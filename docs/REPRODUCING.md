@@ -36,7 +36,11 @@ are separate. The commands above do not rebuild or revise Define.
 ## B. Recalculate Assure using the supplied frozen models
 
 This route evaluates the delivered model; training is not a prerequisite.
-Obtain the original survey as described in [data/README.md](../data/README.md).
+Follow the [download and conversion guide](../data/README.md): select the full
+Joint EVS/WVS **v5.0.0 CSV** on the official download page. Scroll to the
+**Data download** section and select **CSV: EVS_WVS_Joint_v5.0 CSV**. Extract it if needed,
+and save it as **`data/raw/evs_wvs_dataset.csv`**. The dataset is obtained by the
+reviewer separately; it is not bundled in the validation ZIP.
 Then build Parquet using the prepared environment:
 
 ```bash
@@ -44,7 +48,9 @@ Then build Parquet using the prepared environment:
 ```
 
 The builder creates `data/processed/evs_v5_0.parquet` and its provenance metadata.
-It preserves the original CSV and negative missing codes.
+It preserves the original CSV and negative missing codes. Expect **59,438 rows
+and 226 columns**; run the exact checksum check in the data guide before frozen
+Assure calculations. No manual CSV-to-Parquet conversion is needed.
 
 Choose the part you need; these are not one uninterrupted retraining pipeline:
 

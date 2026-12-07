@@ -105,7 +105,11 @@ For a first code walkthrough, read:
 The repository contains code, a trained model in `models/`, synthetic examples,
 tests, Develop/Assure PDFs and aggregate results. The original survey CSV,
 generated Parquet and private respondent-level checkpoints are not distributed.
-[Data access instructions](data/README.md) explain how to obtain the source.
+[Download the Joint EVS/WVS v5.0 CSV from the official source](https://www.worldvaluessurvey.org/WVSEVSjoint2017.jsp).
+On that page, scroll to **Data download**, then select **CSV: EVS_WVS_Joint_v5.0 CSV**.
+The [step-by-step data guide](data/README.md) shows which file to choose, where
+to put it and how to generate and verify Parquet. The validation hand-in provides
+this download route instead of bundling the dataset.
 
 `git clone` downloads the project. Python installation makes its code and
 commands available. A wheel (`.whl`) contains the Python code; the trained
