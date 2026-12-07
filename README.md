@@ -1,6 +1,6 @@
 # Semester project: EVS life satisfaction analysis
 
-This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop include implemented analysis and PDF reports. Assure Parts I/II add frozen-model backtesting and uncertainty checks; Assure Part III and Operate remain subsequent stages.
+This repository supports a university Data Science project using the Joint EVS/WVS 2017-2022 Dataset, Version 5.0.0. Work is organized into four course stages: Define, Develop, Assure, and Operate. Define and Develop include implemented analysis and PDF reports. Assure Parts I-III add frozen-model backtesting, uncertainty and stress checks; Operate remains a subsequent stage.
 
 The project uses the EVS portion of the joint file, with fieldwork during 2017-2021, as its primary analytical sample. The current research question is:
 
@@ -233,7 +233,7 @@ The joint CSV remains the only source of truth. `make data` creates an EVS-only 
 │   ├── results/                  # Aggregate analysis results
 │   ├── local/                    # Local checkpoints; not distributed
 │   └── output/                   # Three Develop PDFs
-├── 03_assure/                    # Frozen backtesting and uncertainty checks
+├── 03_assure/                    # Frozen backtesting, uncertainty and stress checks
 ├── 04_operate/                   # Future operation stage
 ├── data/
 │   ├── raw/                      # Original dataset; obtain separately
@@ -404,7 +404,7 @@ rendering the report from saved aggregate results. The fixed plan, original
 challengers, aggregate results and PDF are under `03_assure/`. Respondent-level
 predictions and local run receipts stay in ignored `03_assure/local/`.
 The protocol is registered locally before evaluation; no Git commit or push
-is performed. Part II follows below; Part III remains subsequent work.
+is performed. Parts II and III follow below.
 
 ### Part I decision
 
@@ -440,3 +440,39 @@ in [03_assure/README.md](03_assure/README.md). A prediction range covers one
 person's answer, not the population mean, and does not guarantee that person's
 outcome. The broad ranges and weaker Georgia/Albania results preserve the
 research-use limits from Part I.
+
+## Assure Part III: stress
+
+Part III asks where the frozen model stops being trustworthy. It records the
+original training ranges/categories, compares an invented Czech respondent
+before and after a hypothetical change to unemployment and lower household
+income, and checks missing or invalid inputs. A separate Austrian profile is
+outside the training countries: its internal prediction is shown for diagnosis
+only, while the public API still rejects it.
+
+```bash
+make assure-stress
+make assure-stress-report
+```
+
+Use the same `.venv-assure` environment. The first command requires
+`data/processed/evs_v5_0.parquet`, the original private split manifest
+`02_develop/local/split_manifest.csv`, and the frozen model. It selects only the
+original training IDs and predictor columns, never test outcomes. In a new
+checkout, follow the Part I setup/data instructions and run
+`make assure-restore-split` if the private split manifest is absent. This optional
+step reads A170 only to recreate the original stratified allocation, verifies its
+exact checksum, and never trains or evaluates a model. Existing completed
+analysis results are verified and reused.
+
+The second command uses only public aggregates and invented profiles, so the
+teacher can rebuild the one-page PDF without survey records. Results are in
+`03_assure/results/part3/` and the PDF in `03_assure/output/`. No models are fitted,
+no holdout accuracy is recomputed, and no existing report is replaced.
+
+The economic scenario changes the point prediction from 8 to 7, but only three
+Czech training respondents share its country/employment/income cell. This is
+weak local overlap, not evidence of a causal job-loss effect. Missing income is
+accepted by the existing model; manual review is recommended rather than
+implemented as a new API warning. See [03_assure/README.md](03_assure/README.md)
+for the exact checks, limitations and reproduction steps.

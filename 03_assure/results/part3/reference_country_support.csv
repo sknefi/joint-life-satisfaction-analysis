@@ -1,0 +1,10 @@
+field,nonmissing_n,missing_n,minimum,maximum,p01,p99,categories,note
+X001,1252,0,,,,,"[1.0, 2.0]",Observed training categories only; missingness counted separately.
+X003,1202,50,18.0,82.0,18.0,82.0,[],"82 is the 82+ top-coded group, not exact age."
+X025R,1242,10,,,,,"[1.0, 2.0, 3.0]",Observed training categories only; missingness counted separately.
+X028,1242,10,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]",Observed training categories only; missingness counted separately.
+X047E_EVS5,975,277,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]",Observed training categories only; missingness counted separately.
+A009,1247,5,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0]",Observed training categories only; missingness counted separately.
+A165,1191,61,,,,,"[1.0, 2.0]",Observed training categories only; missingness counted separately.
+A173,1238,14,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]",Observed training categories only; missingness counted separately.
+cntry_AN,1252,0,,,,,"[""CZ""]",Observed training categories only; missingness counted separately.

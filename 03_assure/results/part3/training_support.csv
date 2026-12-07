@@ -1,0 +1,10 @@
+field,nonmissing_n,missing_n,minimum,maximum,p01,p99,categories,note
+X001,34724,16,,,,,"[1.0, 2.0]",Observed training categories only; missingness counted separately.
+X003,34558,182,18.0,82.0,19.0,82.0,[],"82 is the 82+ top-coded group, not exact age."
+X025R,34457,283,,,,,"[1.0, 2.0, 3.0]",Observed training categories only; missingness counted separately.
+X028,34491,249,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]",Observed training categories only; missingness counted separately.
+X047E_EVS5,29636,5104,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]",Observed training categories only; missingness counted separately.
+A009,34657,83,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0]",Observed training categories only; missingness counted separately.
+A165,33989,751,,,,,"[1.0, 2.0]",Observed training categories only; missingness counted separately.
+A173,34301,439,,,,,"[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]",Observed training categories only; missingness counted separately.
+cntry_AN,34740,0,,,,,"[""AL"", ""AM"", ""AZ"", ""BA"", ""BG"", ""BY"", ""CH"", ""CZ"", ""DE"", ""DK"", ""EE"", ""ES"", ""FI"", ""GE"", ""HR"", ""HU"", ""IS"", ""IT"", ""LV"", ""ME"", ""NL"", ""NO"", ""PL"", ""PT"", ""RO"", ""RU"", ""SE"", ""SI"", ""SK"", ""UA""]",Observed training categories only; missingness counted separately.

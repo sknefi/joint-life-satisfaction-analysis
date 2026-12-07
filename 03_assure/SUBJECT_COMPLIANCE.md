@@ -1,6 +1,6 @@
 # Assure: requirement-to-evidence map
 
-This covers Parts I/II. Part III is subsequent work. The original model,
+This covers Parts I-III. The original model,
 Define/Develop reports, data and results remain unchanged.
 
 | Assignment requirement | Evidence / qualification |
@@ -52,3 +52,18 @@ respondent IDs, labels and probability arrays remain in ignored local/.
 
 The new files do not change the frozen Part I evaluation code or existing
 Define/Develop/Part I models, results, protocols, figures or PDFs.
+
+## Part III: Stress
+
+| Assignment requirement | Evidence / qualification |
+|---|---|
+| Training range and seen categories of key inputs | training_support.csv and reference_country_support.csv: original 34,740 training predictors only, all nine inputs, min/max and central age percentiles, observed categories and missing counts. Age 82 remains 82+. |
+| Realistic case outside training support | Invented reference profile with country changed to Austria, an original held-out category. Internal model prediction shown explicitly as unsupported; public predictor rejects it. No actual Austrian records or outcomes are scored. |
+| Show and judge extrapolation | Unseen Austria and France produce identical encodings/probabilities for identical other inputs; missing country indicators do not learn a country-specific effect. Diagnostic values are not approved as locally validated forecasts. |
+| At least one stress option | Fixed economic scenario: full-time paid work/income decile 6 to unemployed/decile 2, other inputs retained. Reference and stress distributions, median, P(7-10), 90% range and changes are reported. This is partial/associational, not a causal job-loss or macroeconomic effect. |
+| Compare forecast and decision with reference | Median 8 to 7; P(7-10) 79.23% to 69.41%. Research-only decision unchanged; no invented operational threshold. Outside-country public requests are refused. |
+| Additional broken-data check | Six invalid inputs rejected through existing public validation; missing income accepted via fitted missing category. Report explicitly distinguishes recommended review from an implemented warning. |
+| Two or three limits with evidence and action | Three pairs: unsupported country/sparse training overlap/historical period -> abstain or review; uncertain associations/broad range/Part I wrong-way cases -> research-only use with distributions; accepted missingness or bad units -> review or repair. |
+| Inferential/causal overlap and transport | Stress-cell training count 3 versus 50 for reference is explicitly coarse overlap, not full-profile support. Historical observed group descriptions do not identify a causal employment effect or ensure validity in another period. |
+| Concise PDF and reproducible code | One-page English PDF with compact table and probability chart; scripts/run_assure_stress.py, scripts/build_assure_stress_report.py and src/evs_assure/stress/. Report rebuild needs public aggregates only. |
+| Preserve earlier work | Separate subpackage, fixed Part III plan and nested results/part3 preserve original champion, Define/Develop and Part I/II code identities, protocols and outputs. No fitting/recalibration, no new holdout outcome scoring. |

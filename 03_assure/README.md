@@ -1,4 +1,4 @@
-# Assure: backtesting and uncertainty
+# Assure: backtesting, uncertainty and stress
 
 The test protocol is in `protocol/part1_plan.md` and the executable rules in
 `protocol/part1_plan.json`. They were fixed before final-test evaluation.
@@ -145,3 +145,89 @@ On the primary test, high-satisfaction ECE is 1.58 percentage points. The nomina
 its average model mass is 96.02%. Broad ranges are a useful warning about limited
 individual precision. Georgia and Albania have larger calibration gaps; their
 small samples add uncertainty. Keep the model and the use restrictions from Part I.
+
+## Part III: stress
+
+Part III keeps the same model and asks where its predictions stop being
+trustworthy. It uses training predictors and invented profiles; it never fits a
+model, scores real holdout cases, or opens test outcome columns.
+
+```bash
+make assure-check
+make assure-stress
+make assure-stress-report
+```
+
+Use the existing `.venv-assure` environment. `assure-stress` needs the original
+Parquet data and `02_develop/local/split_manifest.csv`, plus the champion and the
+saved Part I/II reference aggregates. Source and split checksums are verified
+before loading. Only rows with original `train` IDs and the predictor columns
+are read from Parquet; the target A170 is not loaded by the stress analysis.
+If the private split manifest is absent, run `make assure-restore-split` first.
+This separate preparation command reads A170 only to recreate the original
+target-stratified split, verifies the exact original checksum, and never fits a
+model, calculates predictions or evaluates outcomes. It refuses to overwrite a
+different existing manifest. Do not rerun training to create a different model.
+
+`assure-stress-report` reads only public aggregate results and synthetic
+profiles, so a teacher can rebuild the report without the respondent data.
+Completed analysis results are reused after input/code/output checks; changes
+cause an error rather than silently replacing findings.
+
+### What we check
+
+1. **Training support:** minimum/maximum and 1st/99th age percentiles, every
+   observed category and missing counts, globally and in Czechia. Age 82 means
+   82+, not exact age. Numeric-looking survey codes are mostly categories.
+2. **Economic scenario:** an invented 45-year-old woman in Czechia, middle
+   education, good health, cautious trust and control 7/10. Compare full-time paid
+   work/income decile 6 with unemployment/income decile 2; retain all other inputs.
+   This is a partial scenario, not an actual employment transition, a forecast of
+   recession, or a causal estimate. The profiles were fixed before scoring.
+3. **Outside support:** change only the reference country to Austria, which was
+   not in training. The public predictor must reject it. A clearly separated,
+   internal estimator-only call inspects the unsupported prediction; it is never
+   an API fallback. Austria and France have the same all-zero unseen-country
+   indicators and receive identical predictions for otherwise identical inputs.
+4. **Broken inputs:** missing income is accepted through the fitted missing
+   category. An absent income column, income code 99, income entered as currency
+   (3000), age entered as months (540), unsupported country and nonnumeric income
+   must all be rejected. These checks use the same public prediction validation.
+
+### Results and interpretation
+
+Reference: median 8, P(7-10) 79.23%, model-based nominal 90% range [5, 9].
+Economic stress: median 7, P(7-10) 69.41%, range [4, 10]. The high-satisfaction
+probability falls by 9.82 percentage points. The reference country/employment/
+income training cell contains 50 respondents; the stressed cell contains only 3.
+This is coarse overlap, not a count of respondents matching the whole profile.
+All six deliberately invalid inputs are rejected; missing income is accepted.
+
+Invented cases have no observed outcomes. Their distributions cannot establish
+accuracy, interval coverage, an employment effect or a recession impact. The
+ranges cover one possible answer, not the mean, and have no guaranteed coverage.
+Observed historical descriptive gaps do not establish causal identification or
+transport to another period.
+
+The report closes with three evidence/action pairs: country/overlap/time limits;
+uncertain associative responses; and missing/incorrect data. Keep research-only
+use, refuse unsupported countries, review sparse contexts and accepted
+missingness, and repair invalid inputs. The public API already rejects invalid
+inputs but does not issue a new missingness or sparse-context warning; these
+review steps are recommendations, not new production features. Part I/II limits
+including Georgia/Albania remain in force.
+
+### Files
+
+- `protocol/part3_plan.json` and `.sha256`: fixed profiles, rules and input hashes.
+- `src/evs_assure/stress/`: training support, scenario checks and saved-result guard.
+- `results/part3/`: support tables, invented profile inputs/probabilities, invalid
+  input outcomes, scenario differences, original evidence and provenance checks.
+- `figures/part3_economic_stress.png`: reference/stress score distributions.
+- `report/model_assurance_report_part_3.md`: readable report text.
+- `output/filip_karika_model_assurance_report_part_3.pdf`: one-page English report.
+
+The code is a separate subpackage and results have their own directory, leaving
+the sealed Part I/II identities and original outputs unchanged. Synthetic tests
+check training-row/target isolation, ranges/categories, profile changes, public
+validation, unsupported internal diagnostics and checksum-protected reuse.

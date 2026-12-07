@@ -1,0 +1,722 @@
+{
+  "broken_inputs": [
+    {
+      "case": "missing_income",
+      "expected": "accepted_missing",
+      "median": 7,
+      "message": "Accepted via fitted missing category; manual review is recommended, not an existing API warning.",
+      "probability_high": 0.8225977593544495,
+      "range_lower": 5,
+      "range_upper": 9,
+      "status": "accepted_missing"
+    },
+    {
+      "case": "missing_income_column",
+      "expected": "rejected",
+      "median": null,
+      "message": "Missing required columns: X047E_EVS5",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    },
+    {
+      "case": "invalid_income",
+      "expected": "rejected",
+      "median": null,
+      "message": "X047E_EVS5: expected integer 1..10, blank, or -1..-5; got [99]",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    },
+    {
+      "case": "income_wrong_units",
+      "expected": "rejected",
+      "median": null,
+      "message": "X047E_EVS5: expected integer 1..10, blank, or -1..-5; got [3000]",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    },
+    {
+      "case": "age_wrong_units",
+      "expected": "rejected",
+      "median": null,
+      "message": "X003: expected integer 18..82, blank, or -1..-5; got [540]",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    },
+    {
+      "case": "unsupported_country",
+      "expected": "rejected",
+      "median": null,
+      "message": "Unsupported countries: AT",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    },
+    {
+      "case": "malformed_income",
+      "expected": "rejected",
+      "median": null,
+      "message": "X047E_EVS5: non-numeric survey code.",
+      "probability_high": null,
+      "range_lower": null,
+      "range_upper": null,
+      "status": "rejected"
+    }
+  ],
+  "decision": "Retain research-only use; no policy/action threshold invented for these profiles. Refuse unsupported public inputs, repair invalid data, flag accepted missingness for review rather than silently treating predictions as reliable. The review flag is a recommendation, not a new implemented production guard.",
+  "identity": {
+    "code_sha256": "6221b0ad7b7b17cfe6ffb8986a6d2d3238e5e5aa46901d722a74fbe9198f6fca",
+    "inputs": {
+      "02_develop/local/split_manifest.csv": "3464ad738699218baa0cfac8efa861f0163d937d6b27660d6c58f9a45819c002",
+      "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+      "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+      "03_assure/results/part2/uncertainty.json": "d9c404d489bf49a779725a59c2234f4149d228b8fab4d58671e12e8567ee7ae1",
+      "data/processed/evs_v5_0.parquet": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+      "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6",
+      "src/evs_assure/protocol.py": "0b38cc0e4f979fa5dee54deb71ae9eea1b931dc35b30cb177a9e094acda54320",
+      "src/evs_assure/statistics.py": "9567dd644c421283c10b6472314c415350eb47bf18060ca3293daa8ed6c76bb4",
+      "src/evs_assure/uncertainty/calibration.py": "c875996e241cdef29ed797aeb9f04b33c074eb01ebc22c5233c957c23c3afc6d",
+      "src/evs_model/cli.py": "72b39d5bccc715d8914a7d00ee72479e785504dcf43d4bbdfb6e0af8f9804adc",
+      "src/evs_model/config.py": "33fd6a52daf86a25db308f556bc57fc8e5c17fbe046b1d6c5e6f113fcc1ad275",
+      "src/evs_model/data.py": "78105eaeef89efe65b18b6a9de1ffa1f2fad635661c9aa69335eef74099be962",
+      "src/evs_model/models.py": "205379afad39c12268d8ba79c338607835995c51d2e774edcdc7110927e902d4"
+    },
+    "plan_sha256": "f3f4a4d6d9e20ff6cd3171725bfff3c08930f263c41b898a3c7e12753a186b99",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "interpretation": {
+    "context_n": "Country x employment x income training count; coarse overlap only, not full-profile support.",
+    "no_performance_test": "Invented cases have no true outcomes: no accuracy, coverage, effect estimate or causal validation is computed.",
+    "outside_support": "Same reference characteristics in Austria, one of the held-out countries. Public API must refuse. Inspect estimator-only research prediction with schema-valid features but no public country override; clearly label it unsupported.",
+    "range": "Inclusive model-based 5th-95th percentile prediction range for one answer; no guarantee, no coverage test on fabricated cases.",
+    "scenario": "Hypothetical unemployment and household-income decile 2; retain health, control, demographics and country to isolate the specified changes. This is a partial scenario, not an estimated recession or causal job-loss effect."
+  },
+  "previous_evidence": {
+    "inference_reference": {
+      "analysis_n": 34740,
+      "analysis_partition": "train only",
+      "bootstrap_repetitions": 1000,
+      "contrasts": [
+        {
+          "causal": false,
+          "ci_high": 0.36132173025826836,
+          "ci_low": 0.3218109493551613,
+          "contrast": "income_high_minus_low",
+          "estimate": 0.34239573320850347,
+          "standard_error": 0.00989458468979379
+        },
+        {
+          "causal": false,
+          "ci_high": 0.21219829930707634,
+          "ci_low": 0.16222403378023914,
+          "contrast": "paid_minus_unemployed",
+          "estimate": 0.18667629696332155,
+          "standard_error": 0.012510293905958777
+        }
+      ],
+      "excluded_countries": [
+        "AT",
+        "FR",
+        "GB",
+        "LT",
+        "MK",
+        "RS"
+      ],
+      "interval_method": "percentile iid respondent bootstrap within fixed countries; approximate, not full survey-design intervals",
+      "limitations": "No definitive PSU/stratum identifiers; within-country cluster dependence, nonresponse and measurement bias are not repaired.",
+      "missing_income_fraction": 0.1470439785995491,
+      "overall": [
+        {
+          "ci_high": 0.7301381692573402,
+          "ci_low": 0.721558002302821,
+          "effective_n": 34740.0,
+          "estimate": 0.7257340241796201,
+          "kind": "overall",
+          "n": 34740,
+          "standard_error": 0.0022156626144495613,
+          "suppressed": false,
+          "value": "unweighted"
+        },
+        {
+          "ci_high": 0.7177208769742642,
+          "ci_low": 0.7060407178325707,
+          "effective_n": 22271.986687342353,
+          "estimate": 0.7117644573478855,
+          "kind": "overall",
+          "n": 34740,
+          "standard_error": 0.0029862171227621878,
+          "suppressed": false,
+          "value": "equal_country"
+        },
+        {
+          "ci_high": 0.6842360668192254,
+          "ci_low": 0.6593625932668256,
+          "effective_n": 5663.232419842534,
+          "estimate": 0.6714149353585919,
+          "kind": "overall",
+          "n": 34740,
+          "standard_error": 0.006399284195367233,
+          "suppressed": false,
+          "value": "population"
+        }
+      ],
+      "population_scope": "30 training-country EVS populations, private-household adults, 2017-2021; conditional on target-response assumptions",
+      "seed": 42,
+      "source_parquet_sha256": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+      "split_probability_max": 0.7,
+      "split_probability_min": 0.5,
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "pyarrow": "25.0.1",
+        "python": "3.12.14",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "weight_rule": "gwght / P(train | country, A170); multiply by country-size factor for pooling"
+    },
+    "primary_coverage": 0.9648774680027781,
+    "primary_mean_range_span": 5.312332572675861,
+    "wrong_way_fraction": 0.04836006703375628,
+    "wrong_way_interval": [
+      0.044170457265980366,
+      0.05278908307397654
+    ],
+    "wrong_way_n": 8354
+  },
+  "profiles": [
+    {
+      "case": "reference",
+      "expected_score": 7.398314299041546,
+      "median": 8,
+      "message": "Schema valid; research-use restrictions still apply.",
+      "model_mass": 0.9162137455505617,
+      "p_1": 0.004195188337950816,
+      "p_10": 0.047987336368742334,
+      "p_2": 0.0028747715292820313,
+      "p_3": 0.010457953475205744,
+      "p_4": 0.018271004738257112,
+      "p_5": 0.046125498944791385,
+      "p_6": 0.12572628272202638,
+      "p_7": 0.2894631699940742,
+      "p_8": 0.30127820144270095,
+      "p_9": 0.15362059244696893,
+      "probability_high": 0.7923493002524863,
+      "public_status": "accepted",
+      "range_lower": 5,
+      "range_upper": 9,
+      "training_context_n": 50
+    },
+    {
+      "case": "economic_stress",
+      "expected_score": 6.955638323410262,
+      "median": 7,
+      "message": "Schema valid; research-use restrictions still apply.",
+      "model_mass": 0.9655664495652204,
+      "p_1": 0.008705965595274418,
+      "p_10": 0.05097212953520503,
+      "p_2": 0.0046267688856101155,
+      "p_3": 0.021100815953894955,
+      "p_4": 0.03486061391145013,
+      "p_5": 0.12017472909241848,
+      "p_6": 0.11642990082437596,
+      "p_7": 0.3015313681375403,
+      "p_8": 0.2593393787649743,
+      "p_9": 0.08225832929925629,
+      "probability_high": 0.6941012057369759,
+      "public_status": "accepted",
+      "range_lower": 4,
+      "range_upper": 10,
+      "training_context_n": 3
+    },
+    {
+      "case": "unseen_country",
+      "expected_score": 7.325947517646039,
+      "median": 7,
+      "message": "Unsupported countries: AT",
+      "model_mass": 0.9624173886770675,
+      "p_1": 0.004442575896276425,
+      "p_10": 0.050817118733319504,
+      "p_2": 0.0027169490231968908,
+      "p_3": 0.011074652266034692,
+      "p_4": 0.019348434137424667,
+      "p_5": 0.04884548995384255,
+      "p_6": 0.1331402807584412,
+      "p_7": 0.29887417236326336,
+      "p_8": 0.3145691196541405,
+      "p_9": 0.11617120721406035,
+      "probability_high": 0.7804316179647838,
+      "public_status": "rejected",
+      "range_lower": 5,
+      "range_upper": 10,
+      "training_context_n": 0
+    },
+    {
+      "case": "missing_income",
+      "expected_score": 7.422769346654476,
+      "median": 7,
+      "message": "Accepted via fitted missing category; manual review is recommended, not an existing API warning.",
+      "model_mass": 0.92213744771999,
+      "p_1": 0.004255595487491943,
+      "p_10": 0.048298484050167366,
+      "p_2": 0.0034957524060725115,
+      "p_3": 0.0064066632066642855,
+      "p_4": 0.015406057129614069,
+      "p_5": 0.04413317367160308,
+      "p_6": 0.10370499874410483,
+      "p_7": 0.3347186756545316,
+      "p_8": 0.29445879953740334,
+      "p_9": 0.14512180011234704,
+      "probability_high": 0.8225977593544495,
+      "public_status": "accepted_missing",
+      "range_lower": 5,
+      "range_upper": 9,
+      "training_context_n": 122
+    }
+  ],
+  "reference_country_n": 1252,
+  "reference_country_support": [
+    {
+      "categories": [
+        1.0,
+        2.0
+      ],
+      "field": "X001",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 0,
+      "nonmissing_n": 1252,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [],
+      "field": "X003",
+      "maximum": 82.0,
+      "minimum": 18.0,
+      "missing_n": 50,
+      "nonmissing_n": 1202,
+      "note": "82 is the 82+ top-coded group, not exact age.",
+      "p01": 18.0,
+      "p99": 82.0
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "field": "X025R",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 10,
+      "nonmissing_n": 1242,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "field": "X028",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 10,
+      "nonmissing_n": 1242,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "field": "X047E_EVS5",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 277,
+      "nonmissing_n": 975,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "field": "A009",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 5,
+      "nonmissing_n": 1247,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0
+      ],
+      "field": "A165",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 61,
+      "nonmissing_n": 1191,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "field": "A173",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 14,
+      "nonmissing_n": 1238,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        "CZ"
+      ],
+      "field": "cntry_AN",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 0,
+      "nonmissing_n": 1252,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    }
+  ],
+  "scenario_delta": {
+    "expected_score": -0.4426759756312846,
+    "median": -1,
+    "probability_high_pp": -9.824809451551042
+  },
+  "scenario_inputs": [
+    {
+      "A009": 2,
+      "A165": 2,
+      "A173": 7,
+      "X001": 2,
+      "X003": 45,
+      "X025R": 2,
+      "X028": 1,
+      "X047E_EVS5": 6,
+      "case": "reference",
+      "cntry_AN": "CZ"
+    },
+    {
+      "A009": 2,
+      "A165": 2,
+      "A173": 7,
+      "X001": 2,
+      "X003": 45,
+      "X025R": 2,
+      "X028": 7,
+      "X047E_EVS5": 2,
+      "case": "economic_stress",
+      "cntry_AN": "CZ"
+    },
+    {
+      "A009": 2,
+      "A165": 2,
+      "A173": 7,
+      "X001": 2,
+      "X003": 45,
+      "X025R": 2,
+      "X028": 1,
+      "X047E_EVS5": 6,
+      "case": "unseen_country",
+      "cntry_AN": "AT"
+    },
+    {
+      "A009": 2,
+      "A165": 2,
+      "A173": 7,
+      "X001": 2,
+      "X003": 45,
+      "X025R": 2,
+      "X028": 1,
+      "X047E_EVS5": null,
+      "case": "missing_income",
+      "cntry_AN": "CZ"
+    }
+  ],
+  "training_countries": [
+    "AL",
+    "AM",
+    "AZ",
+    "BA",
+    "BG",
+    "BY",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "GE",
+    "HR",
+    "HU",
+    "IS",
+    "IT",
+    "LV",
+    "ME",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "RU",
+    "SE",
+    "SI",
+    "SK",
+    "UA"
+  ],
+  "training_n": 34740,
+  "training_support": [
+    {
+      "categories": [
+        1.0,
+        2.0
+      ],
+      "field": "X001",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 16,
+      "nonmissing_n": 34724,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [],
+      "field": "X003",
+      "maximum": 82.0,
+      "minimum": 18.0,
+      "missing_n": 182,
+      "nonmissing_n": 34558,
+      "note": "82 is the 82+ top-coded group, not exact age.",
+      "p01": 19.0,
+      "p99": 82.0
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "field": "X025R",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 283,
+      "nonmissing_n": 34457,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "field": "X028",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 249,
+      "nonmissing_n": 34491,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "field": "X047E_EVS5",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 5104,
+      "nonmissing_n": 29636,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "field": "A009",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 83,
+      "nonmissing_n": 34657,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0
+      ],
+      "field": "A165",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 751,
+      "nonmissing_n": 33989,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "field": "A173",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 439,
+      "nonmissing_n": 34301,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    },
+    {
+      "categories": [
+        "AL",
+        "AM",
+        "AZ",
+        "BA",
+        "BG",
+        "BY",
+        "CH",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "GE",
+        "HR",
+        "HU",
+        "IS",
+        "IT",
+        "LV",
+        "ME",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "RU",
+        "SE",
+        "SI",
+        "SK",
+        "UA"
+      ],
+      "field": "cntry_AN",
+      "maximum": null,
+      "minimum": null,
+      "missing_n": 0,
+      "nonmissing_n": 34740,
+      "note": "Observed training categories only; missingness counted separately.",
+      "p01": null,
+      "p99": null
+    }
+  ],
+  "unknown_country_encoding": {
+    "countries": [
+      "AT",
+      "FR"
+    ],
+    "identical_encoded_profiles": true,
+    "identical_predictions": true,
+    "maximum_probability_difference": 0.0,
+    "meaning": "Unseen countries get all-zero country indicators, not a learned country-specific effect. Diagnostic predictions are unsupported."
+  }
+}

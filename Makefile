@@ -59,6 +59,9 @@ help:
 	@echo "  make assure-report  Build Part I PDF from aggregates"
 	@echo "  make assure-uncertainty  Check uncertainty from saved Part I predictions"
 	@echo "  make assure-uncertainty-report  Build Part II PDF from aggregates"
+	@echo "  make assure-stress  Check training support and synthetic stress scenarios"
+	@echo "  make assure-stress-report  Build Part III PDF from aggregates"
+	@echo "  make assure-restore-split  Restore a missing original split without training"
 
 $(PYTHON):
 	$(PYTHON_BASE) -m venv $(patsubst %/bin/python,%,$(PYTHON))
@@ -97,7 +100,7 @@ submission: package
 
 # Assure uses a separate Python 3.12 environment; Develop commands are unchanged.
 ASSURE_PYTHON ?= .venv-assure/bin/python
-.PHONY: assure-setup assure-seal assure-check assure-backtest assure-verify assure-report assure-uncertainty assure-uncertainty-report
+.PHONY: assure-setup assure-seal assure-check assure-backtest assure-verify assure-report assure-uncertainty assure-uncertainty-report assure-stress assure-stress-report assure-restore-split
 
 assure-setup:
 	python3.12 -m venv .venv-assure
@@ -124,3 +127,12 @@ assure-uncertainty:
 
 assure-uncertainty-report:
 	@PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib $(ASSURE_PYTHON) scripts/build_assure_uncertainty_report.py
+
+assure-stress:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(ASSURE_PYTHON) scripts/run_assure_stress.py --root .
+
+assure-stress-report:
+	@PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib $(ASSURE_PYTHON) scripts/build_assure_stress_report.py
+
+assure-restore-split:
+	@PYTHONPATH=src $(ASSURE_PYTHON) scripts/restore_assure_split.py --root .

@@ -1,0 +1,5 @@
+case,A009,A165,A173,X001,X003,X025R,X028,X047E_EVS5,cntry_AN
+reference,2,2,7,2,45,2,1,6.0,CZ
+economic_stress,2,2,7,2,45,2,7,2.0,CZ
+unseen_country,2,2,7,2,45,2,1,6.0,AT
+missing_income,2,2,7,2,45,2,1,,CZ

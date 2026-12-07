@@ -1,0 +1,21 @@
+{
+  "documented_commands_passed": true,
+  "independent_cli_cases": 3,
+  "independently_verified_profiles": [
+    "reference",
+    "economic_stress",
+    "unseen_country",
+    "missing_income"
+  ],
+  "part1_and_part2_identity_unchanged": true,
+  "pdf_byte_reproducible": true,
+  "pdf_pages": 1,
+  "pdf_sha256": "a75157dc0454247d75ab756702e84a158601c041d5ed455ba5ad0be826fb0aad",
+  "pdf_visually_reviewed": true,
+  "protected_artifacts_unchanged": 150,
+  "public_report_rebuild_without_data_or_models": true,
+  "split_restoration_exact_checksum": true,
+  "support_and_context_counts_verified": true,
+  "synthetic_tests": 42,
+  "training_only_rows": 34740
+}

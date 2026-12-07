@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "code_sha256": "6221b0ad7b7b17cfe6ffb8986a6d2d3238e5e5aa46901d722a74fbe9198f6fca",
+    "inputs": {
+      "02_develop/local/split_manifest.csv": "3464ad738699218baa0cfac8efa861f0163d937d6b27660d6c58f9a45819c002",
+      "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+      "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+      "03_assure/results/part2/uncertainty.json": "d9c404d489bf49a779725a59c2234f4149d228b8fab4d58671e12e8567ee7ae1",
+      "data/processed/evs_v5_0.parquet": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+      "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6",
+      "src/evs_assure/protocol.py": "0b38cc0e4f979fa5dee54deb71ae9eea1b931dc35b30cb177a9e094acda54320",
+      "src/evs_assure/statistics.py": "9567dd644c421283c10b6472314c415350eb47bf18060ca3293daa8ed6c76bb4",
+      "src/evs_assure/uncertainty/calibration.py": "c875996e241cdef29ed797aeb9f04b33c074eb01ebc22c5233c957c23c3afc6d",
+      "src/evs_model/cli.py": "72b39d5bccc715d8914a7d00ee72479e785504dcf43d4bbdfb6e0af8f9804adc",
+      "src/evs_model/config.py": "33fd6a52daf86a25db308f556bc57fc8e5c17fbe046b1d6c5e6f113fcc1ad275",
+      "src/evs_model/data.py": "78105eaeef89efe65b18b6a9de1ffa1f2fad635661c9aa69335eef74099be962",
+      "src/evs_model/models.py": "205379afad39c12268d8ba79c338607835995c51d2e774edcdc7110927e902d4"
+    },
+    "plan_sha256": "f3f4a4d6d9e20ff6cd3171725bfff3c08930f263c41b898a3c7e12753a186b99",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "pyarrow": "25.0.1",
+      "python": "3.12.14",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "outputs": {
+    "broken_inputs.csv": "834a6f9555fd589300340431a1b8ed159615bcc2babcb2071e61388e9b11adff",
+    "profiles.csv": "a35e283a0b2567f24fa9c0a5cb02ffa1e9c43d25adf67cd018096cdc1eff2978",
+    "reference_country_support.csv": "e3f562c533d8684fe7de8bf46453fe086e2c365b9ef145fadc2424f942e4a30e",
+    "scenario_inputs.csv": "03a5ca6a26b86f3ff89aa38b2d6efda151a004cdfc44d19f802a32e42ac246c3",
+    "stress.json": "bed097cd4f38a350d6e96e196ea636026569a4f0655f5b1ea670677dd446f8dd",
+    "training_support.csv": "7f0283af76007678c01d10c6c89bffb8922add619d9f3c681a6177c0fe0abed0"
+  }
+}

@@ -25,7 +25,8 @@ for pattern in ('src/**/*.py', 'scripts/*.py', 'tests/*.py', '.github/workflows/
                 '02_develop/figures/*.png', '02_develop/output/*.pdf',
                 '03_assure/protocol/*', '03_assure/frozen/*', '03_assure/results/*.json',
                 '03_assure/results/*.csv', '03_assure/results/part2/*.json',
-                '03_assure/results/part2/*.csv', '03_assure/report/*.md', '03_assure/figures/*.png',
+                '03_assure/results/part2/*.csv', '03_assure/results/part3/*.json',
+                '03_assure/results/part3/*.csv', '03_assure/report/*.md', '03_assure/figures/*.png',
                 '03_assure/output/*.pdf'):
     files.update(p for p in ROOT.glob(pattern) if p.is_file())
 wheel = ROOT / f'dist/evs_life_satisfaction-{__version__}-py3-none-any.whl'

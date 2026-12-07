@@ -1,0 +1,127 @@
+{
+  "broken_inputs": [
+    {
+      "changes": {
+        "X047E_EVS5": null
+      },
+      "expected": "accepted_missing",
+      "name": "missing_income"
+    },
+    {
+      "drop": [
+        "X047E_EVS5"
+      ],
+      "expected": "rejected",
+      "name": "missing_income_column"
+    },
+    {
+      "changes": {
+        "X047E_EVS5": 99
+      },
+      "expected": "rejected",
+      "name": "invalid_income"
+    },
+    {
+      "changes": {
+        "X047E_EVS5": 3000
+      },
+      "expected": "rejected",
+      "name": "income_wrong_units"
+    },
+    {
+      "changes": {
+        "X003": 540
+      },
+      "expected": "rejected",
+      "name": "age_wrong_units"
+    },
+    {
+      "changes": {
+        "cntry_AN": "AT"
+      },
+      "expected": "rejected",
+      "name": "unsupported_country"
+    },
+    {
+      "changes": {
+        "X047E_EVS5": "unknown"
+      },
+      "expected": "rejected",
+      "name": "malformed_income"
+    }
+  ],
+  "decision": "Retain research-only use; no policy/action threshold invented for these profiles. Refuse unsupported public inputs, repair invalid data, flag accepted missingness for review rather than silently treating predictions as reliable. The review flag is a recommendation, not a new implemented production guard.",
+  "features": [
+    "X001",
+    "X003",
+    "X025R",
+    "X028",
+    "X047E_EVS5",
+    "A009",
+    "A165",
+    "A173",
+    "cntry_AN"
+  ],
+  "inputs": {
+    "02_develop/local/split_manifest.csv": "3464ad738699218baa0cfac8efa861f0163d937d6b27660d6c58f9a45819c002",
+    "03_assure/protocol/part1_plan.json": "9f03fb11102ba223ff906fafc32e831f7efe5ac5ccdc22040e8b14eb9003097f",
+    "03_assure/results/backtest.json": "0e28e860443748ab0388d7ffce81aced757b55329b29b3b12d2dbe3f58c4e03a",
+    "03_assure/results/part2/uncertainty.json": "d9c404d489bf49a779725a59c2234f4149d228b8fab4d58671e12e8567ee7ae1",
+    "data/processed/evs_v5_0.parquet": "978592d03407591d74b1fd8539a881c35c497eaff9045be25cc2a2ff00e99b84",
+    "models/evs_v0_1_0.joblib": "c4f75205e305d96f396a7396af7abadadc46b7fb45de061847f656a1641921c6",
+    "src/evs_assure/protocol.py": "0b38cc0e4f979fa5dee54deb71ae9eea1b931dc35b30cb177a9e094acda54320",
+    "src/evs_assure/statistics.py": "9567dd644c421283c10b6472314c415350eb47bf18060ca3293daa8ed6c76bb4",
+    "src/evs_assure/uncertainty/calibration.py": "c875996e241cdef29ed797aeb9f04b33c074eb01ebc22c5233c957c23c3afc6d",
+    "src/evs_model/cli.py": "72b39d5bccc715d8914a7d00ee72479e785504dcf43d4bbdfb6e0af8f9804adc",
+    "src/evs_model/config.py": "33fd6a52daf86a25db308f556bc57fc8e5c17fbe046b1d6c5e6f113fcc1ad275",
+    "src/evs_model/data.py": "78105eaeef89efe65b18b6a9de1ffa1f2fad635661c9aa69335eef74099be962",
+    "src/evs_model/models.py": "205379afad39c12268d8ba79c338607835995c51d2e774edcdc7110927e902d4"
+  },
+  "limits": "Three evidence/action pairs: country/temporal transport and overlap; nonlinear/uncertain associative responses; missing/incorrect data. Carry forward Part I/II evidence without changing those results.",
+  "outside_support": {
+    "changes": {
+      "cntry_AN": "AT"
+    },
+    "description": "Same reference characteristics in Austria, one of the held-out countries. Public API must refuse. Inspect estimator-only research prediction with schema-valid features but no public country override; clearly label it unsupported.",
+    "name": "unseen_country",
+    "rule": "Check absent country categories; compare encoded representations and internal probabilities for AT and FR. No holdout records or outcomes are used.",
+    "unknown_encoding_comparison": "FR"
+  },
+  "owner": "Filip Karika",
+  "part": 3,
+  "probability_summary": {
+    "high": "Sum P(A170=7..10)",
+    "point": "Lower median, as in Parts I/II",
+    "range": "Inclusive model-based 5th-95th percentile prediction range for one answer; no guarantee, no coverage test on fabricated cases."
+  },
+  "profile_description": "Invented 45-year-old woman in Czechia, middle education, full-time paid work, household-income decile 6, good health, cautious trust, control 7/10; no source respondent is exported.",
+  "reference_profile": {
+    "A009": 2,
+    "A165": 2,
+    "A173": 7,
+    "X001": 2,
+    "X003": 45,
+    "X025R": 2,
+    "X028": 1,
+    "X047E_EVS5": 6,
+    "cntry_AN": "CZ"
+  },
+  "reproduction": "New subpackage and nested results/part3 preserve earlier sealed identities. Cache exact input/runtime/code identity; export aggregates and invented profiles only.",
+  "scope": "Historical EVS research only; no refitting, no causal claim, no new holdout outcome scoring.",
+  "stress": {
+    "changes": {
+      "X028": 7,
+      "X047E_EVS5": 2
+    },
+    "description": "Hypothetical unemployment and household-income decile 2; retain health, control, demographics and country to isolate the specified changes. This is a partial scenario, not an estimated recession or causal job-loss effect.",
+    "name": "economic_stress"
+  },
+  "title": "Stress checks of the frozen champion",
+  "training_partition": {
+    "label": "train",
+    "n": 34740,
+    "path": "02_develop/local/split_manifest.csv",
+    "rule": "Select only original training IDs; project predictor columns plus ID, never A170. Do not select profiles by model predictions or holdout outcomes."
+  },
+  "training_support": "Nonmissing minimum/maximum and 1st/99th percentiles for age; all observed categories and missing counts for other inputs, globally and in the reference country. Preserve age 82 as 82+, not exact 82."
+}
