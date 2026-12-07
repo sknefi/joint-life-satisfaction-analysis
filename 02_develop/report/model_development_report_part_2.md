@@ -1,130 +1,83 @@
-# Model Development Report - Part 2: Training and Tuning | Objectives, validation and uncertainty
+# Model Development Report - Part 2: Training and tuning | What we fitted and what we learned
 
+## 1. Training summary: only training data guided the choice
 
+The original split is unchanged: <b>34,740 training</b>, 5,007 production-validation, 10,079 same-country final-test and 9,296 six-country final-test respondents. Another 316 lack a valid target. All tuning and inferential fitting use training data only; no final-test scores appear here.
 
-## 1. Training results: validation inside training only
+| Approach / learned fit | Training criterion | Chosen settings | Optimizer / check | CV MAE<br/>+/- SE* |
 
-EVS subset: 59,438 respondents / 36 countries; A170 has 59,122 valid responses. The fixed split yields 34,740 training, 5,007 production-validation, 10,079 same-country final-test and 9,296 held-out-country final-test cases. The 316 missing targets are excluded from predictive learning. Counts differ slightly from nominal percentages due to per-stratum rounding.
+|---|---|---|---|---|
 
-Held-out countries: AT, FR, GB, LT, MK, RS. Neither final prediction test was used for tuning or model comparison. Five within-country folds share country contexts but not respondents; five group folds remove entire training-country contexts.
+| <b>Baseline</b><br/>Median 8; ten class frequencies | Absolute-error median / empirical frequencies | None | Closed form; no iterative solver | 1.565<br/>+/- 0.009 |
 
-| Approach | Criterion | Fitted summary | Chosen tuning | Optimizer | CV MAE +/- SE<br/>Log loss<br/>RPS |
+| <b>Ordinal logistic</b><br/>81 coefficients and 9 ordered cutoffs | Threshold logistic loss + L2 | alpha 0.01 | L-BFGS-B; 135 iterations; convergence check passed | 1.255<br/>+/- 0.007 |
 
-|---|---|---|---|---|---|
+| <b>Random forest</b><br/>200 trees | Gini split impurity | Depth 14; leaf >= 10; features 0.7 | Greedy tree splits; bootstrap averaging; seed 42 | 1.250<br/>+/- 0.005 |
 
-| baseline | Empirical absolute loss / frequencies | median 8; P(7-10)=0.726 | None | Closed form | 1.565 +/- 0.009<br/>1.999<br/>0.1251 |
+| <b>Boosting</b><br/>78 rounds / 780 trees | Multiclass log loss | Rate 0.1; leaves 15; leaf >= 50; L2 1.0 | Histogram trees; early stopping; seed 42 | 1.225<br/>+/- 0.006 |
 
-| ordinal | Threshold logistic + L2 | 81 coefficients + 9 cutpoints | alpha=0.01 | L-BFGS-B; analytic gradient | 1.255 +/- 0.007<br/>1.802<br/>0.1001 |
+| <b>Inference</b><br/>Weighted proportion | Weighted ratio | No tuning; pre-set groups | Closed form; 1,000 bootstrap draws, seed 42 | p=0.712<br/>SE=0.0030 |
 
-| forest | Gini split gain | 200 trees | depth 14; leaf 10; mtry 0.7 | Greedy CART; seed 42 | 1.250 +/- 0.005<br/>1.753<br/>0.0987 |
+| <b>Causality</b><br/>Effect and SE: N/A | Not identified | New data/design needed | Not fitted | N/A |
 
-| boosting | Multiclass log loss | 780 trees | lr 0.1; leaves 15; leaf 50; L2 1.0 | Histogram boosting; early stop | 1.225 +/- 0.006<br/>1.715<br/>0.0963 |
+<b>Boosting was selected:</b> its CV MAE is lowest, and ordinal is outside the one-SE preference band. Point scores are distribution medians; MAE measures error in satisfaction points. *SE is fold SD / sqrt(5), a descriptive tuning summary, not an independent-fold confidence interval. The inference cell instead shows its estimate and bootstrap SE.
 
-| inference | Weighted ratio | p=0.712; SE=0.0030 | No tuning; 1,000 bootstrap draws | Closed form; seed 42 | N/A |
+Ordinal weight examples: very poor health -1.530, control 10/10 +1.457. These shift a latent score, not A170 directly; they are not causal effects. Full coefficients/cutoffs are saved in ordinal_parameters.json.
 
-| causality | Not identified | Effect N/A; SE N/A | N/A: new design needed | Not fitted | N/A |
+## 2. Criteria: what changes when the loss changes?
 
-<b>Frozen selection:</b> boosting; rule: lowest mean CV MAE. MAE uses the median of the predicted 10-category distribution. SE is the sample SD of five fold MAEs divided by sqrt(5): a descriptive tuning uncertainty, not a survey-design or independent-fold confidence interval.
+Log loss trains probabilities; MAE selects useful point predictions. All predictive fits are unweighted, without class balancing. For an additional loss check, fit the <b>same numeric linear model</b> with squared loss and Huber loss, keeping the five folds and clipping to 1-10 fixed.
 
-
-## 2. Criteria and representation
-
-Ordinal fitting minimizes all-threshold logistic surrogate loss plus L2; the baseline uses observed frequencies. Forests greedily improve Gini impurity; histogram boosting minimizes multinomial log loss. Final selection instead targets CV MAE; log loss and RPS check probability quality. No class balancing is applied, because it would change the learned prevalence. All predictive fitting is unweighted; survey-weighted inference answers a separate population question.
-
-Age and age squared use fold-specific median imputation and scaling; a missing-age indicator is added. Nominal and ordinal survey items use explicit categories, including missingness. Country holdouts receive unknown-country indicator blocks during group CV; the public command rejects unsupported countries. The production artifact contains only 30 training-country contexts.
-
-
-## 3. Alternative training criterion: squared versus Huber loss
-
-| Same numeric linear specification | CV MAE | CV MSE |
+| Alternative fitting loss | CV MAE | CV MSE |
 
 |---|---|---|
 
-| OLS: half squared residual | 1.2837 | 2.9393 |
+| Squared loss: targets a conditional mean | 1.2837 | 2.9393 |
 
-| Huber: delta fixed at 1 point | 1.2731 | 2.9776 |
+| Huber, delta=1: limits the influence of large residuals | 1.2731 | 2.9776 |
 
-This audit supplement changes the global fitting loss, keeping the same unpenalized linear function class, training folds and support clipping (1-10). Squared loss targets a conditional mean; Huber limits tail influence and targets a robust centre. Numeric score distances are an explicit auxiliary assumption. Mean absolute OOF prediction change is 0.149 points (95th percentile 0.429). No test/production data or model reselection is involved.
+Huber slightly lowers MAE but raises MSE. Mean absolute prediction change is 0.149 points (95th percentile 0.429). This later, training-only audit uses numeric score distances. It changes no primary candidate, winner or validation rule.
 
+An extra forest check changes Gini to entropy with other settings fixed: CV MAE 1.2504 to 1.2535. These are local split criteria, not global forest likelihoods. No test or production-validation data select either alternative.
 
-## 4. Search, chosen hyperparameters and sensitivity
+---
 
-Search methods: grid for ordinal alpha {0.1,1,10,100}; grid for forest depth {6,10} x minimum leaf {20,50} x max_features {sqrt,0.7}, with 200 trees; eight seeded random boosting configurations from learning_rate {0.05,0.1}, leaves {7,15}, minimum leaf {50,100}, L2 {0,1}. One boundary extension tried ordinal 0.01, forest depth 14/leaf 10 and boosting leaves 23/leaf 25. Selected settings are in the training table. Five identical folds refit all preprocessing; full trial values/timings are saved.
+## 3. Tuning: compare on the same training folds
 
-Boosting caps iterations at 200, uses 15% internal training-fold validation, patience 15, tol=1e-7 and seed 42. Additional audit diagnostics use three seeds and the same already-frozen configurations; they do not tune against production validation.
+Five-fold within-country CV refits encoding, imputation and scaling in every fold. Initial grids: ordinal alpha {0.1,1,10,100}; forest depth {6,10}, minimum leaf {20,50}, features {sqrt,0.7}, with 200 trees. Boosting tests eight seeded combinations of rate {0.05,0.1}, leaves {7,15}, minimum leaf {50,100} and L2 {0,1}.
 
-| Frozen selected-family specification | CV MAE | Log loss | RPS |
+One boundary extension checks ordinal 0.01, forest depth 14/leaf 10 and boosting leaves 23/leaf 25. This is a bounded search, not proof of a global optimum. The curve shows the ordinal penalty: stronger shrinkage is to the right; lower MAE is better.
 
-|---|---|---|---|
+![Training-only ordinal CV; bars show fold SE](../figures/cv_curve_readable.png)
 
-| demographic_economic | 1.447 | 1.892 | 0.1140 |
+Bars show fold SE, not individual prediction uncertainty. Country-group CV is a secondary check: Baseline 1.565; Ordinal logistic 1.282; Random forest 1.281; Boosting 1.266 MAE. It is not nested CV or a test of the six held-out countries.
 
-| with_happiness | 1.102 | 1.625 | 0.0870 |
+Input sensitivity, without retuning: CV MAE 1.102 with happiness, 1.447 with demographic/economic inputs, 1.470 with demographics only. Happiness closely overlaps the target; these checks do not replace the primary model.
 
-| demographics_only | 1.470 | 1.909 | 0.1160 |
+## 4. Optimizer: check how fitting stopped
 
-Sensitivity fits reuse the selected family's hyperparameters without retuning; differences assess predictor availability, not separately optimized competitors. Adding happiness tests near-proxy dependence; removing subjective inputs tests whether survey-like subjective answers are essential.
+<b>Ordinal:</b> L-BFGS-B, analytic gradient, ordered cutoff constraints; start with zero slopes and empirical cumulative-logit cutoffs. Initial cap 2,000, ftol=1e-9, gtol=1e-5; stricter retry if needed. Converged in 135 iterations; objective 100772.10, projected gradient per row 2.8e-05. <b>Boosting:</b> at most 200 rounds, 15% internal fold validation, patience 15, tol=1e-7; final 78 rounds, validation loss 1.9991 to 1.7282.
 
-![Training-only CV curve](../figures/cv_curve.png)
+<b>OLS/Huber:</b> rank 73; OLS is closed form, Huber starts at OLS and uses L-BFGS-B, delta=1, maxiter=3000, ftol=1e-12, gtol=1e-7. Huber converged in 310 iterations, objective 0.8636, max gradient 2.5e-07. Convex fits need no random starts. Trees use greedy splits, not a global-optimum solver. Seeds 42/2026/2027: forest CV MAE 1.2490-1.2514; best training log loss 1.5243, spread 0.0009; boosting CV MAE 1.2244-1.2286; best training log loss 1.6144, spread 0.0053. No reselection.
 
+## 5. Inference: proportions and gaps, not causal effects
 
-## 5. Optimization and fitted parameters
-
-<b>Ordinal:</b> L-BFGS-B with analytic gradients, ordered-threshold increment constraints, initial slopes zero and cutpoints empirical cumulative logits; 2,000 initial iterations, ftol=1e-9, gtol=1e-5; retry at stricter tolerance when necessary. Final fit: 135 iterations; success=True; objective 100772.10; projected gradient per training row 2.8e-05. <b>Boosting:</b> final fit 78 iterations / 780 trees; internal validation log loss 1.9991 to 1.7282. Alternate-seed details are recorded in seed_stability.json.
-
-<b>Fitted ordinal parameters:</b> largest absolute coefficients A009_5=-1.530; A173_10=+1.457; A009_1=+1.324; nine cutpoints [-3.77, -3.24, -2.55, -1.97, -0.98, -0.30, 0.68, 2.00, 3.07]. <b>Huber:</b> rank 73, start=OLS, L-BFGS-B, delta=1, maxiter=3000, ftol=1e-12, gtol=1e-7; 310 iterations, objective 0.8636, max gradient 2.5e-07; success=True. OLS is a closed-form rank-revealing least-squares solve. Both objectives are convex; multiple local starts are unnecessary.
-
-<b>Seeds 42/2026/2027:</b> forest: CV MAE 1.2490-1.2514; full-training log loss best 1.5243, range 0.0009; boosting: CV MAE 1.2244-1.2286; full-training log loss best 1.6144, range 0.0053. These are stability checks of greedy randomized procedures, not a global optimum claim; no new model was selected.
-
-<b>Define continuity checks:</b> the strictly demographic benchmark uses sex, age, education and country, excluding income/employment. All 30 training countries have OOF reliability bins in calibration_country_cv.csv (sparse bins flagged). The income gap is 34.24 pp at scores 7-10 and 34.75 pp at 8-10; the paid-work gap is 18.67 and 15.44 pp respectively. Weighted medians are 8 versus 7 for high/low income and 8 versus 7 for paid work/unemployment. The directions persist, not the gap sizes. Full 1-10 group distributions and threshold summaries are saved; these are descriptive training diagnostics, not new uncertainty or causal estimates.
-
-Software/functions: custom OrdinalLogit.objective with scipy.optimize.minimize; sklearn.ensemble.RandomForestClassifier / HistGradientBoostingClassifier; scipy.linalg.lstsq and minimize for the criterion supplement. Complete defaults/non-defaults and fitted parameter arrays are saved as JSON. Greedy trees have no interchangeable continuous solver or global convergence certificate.
-
-
-## 6. Transfer diagnostics and uncertainty
-
-| Frozen candidate | Grouped CV MAE | Log loss | RPS |
+| Training-country summary | Estimate | SE | Approx. 95% interval |
 
 |---|---|---|---|
 
-| baseline | 1.565 | 2.003 | 0.1254 |
+| Unweighted proportion | 72.57% | 0.22 pp | 72.16-73.01% |
 
-| ordinal | 1.282 | 1.822 | 0.1022 |
+| Equal-country-size weighted proportion | 71.18% | 0.30 pp | 70.60-71.77% |
 
-| forest | 1.281 | 1.782 | 0.1008 |
+| Population-size weighted proportion | 67.14% | 0.64 pp | 65.94-68.42% |
 
-| boosting | 1.266 | 1.760 | 0.0997 |
+| Income deciles 9-10 minus 1-2 | +34.24 pp | 0.99 pp | 32.18-36.13 pp |
 
-Group CV is a secondary training-country diagnostic, not nested CV or a score on the six held-out test countries: configurations were chosen using within-country CV across the training sample. It exposes transfer to unfamiliar country indicator blocks. Country/subgroup errors and reliability bins are provided as aggregates. Predicted category probabilities express model uncertainty; no individual prediction intervals are claimed.
+| Paid work minus unemployment | +18.67 pp | 1.25 pp | 16.22-21.22 pp |
 
+All ratios use training cases in 30 countries. Within-country weights are gwght/pi, correcting the known country/outcome split retention; pooling adds wght_eq1000 or pwght. SEs and intervals use 1,000 respondent bootstraps within fixed countries. Missing survey design, nonresponse and measurement bias remain; intervals are approximate. Groups below 30 raw/effective cases are suppressed.
 
-## 7. Population estimates and descriptive gaps
+Income is missing for 14.70% of the original EVS subset. In the training-country sensitivity, high satisfaction is 70.85% with observed income versus 72.89% with missing income; this diagnoses selection, not an MNAR correction. <b>Causal effect and SE remain N/A:</b> EVS lacks the baseline transition and 12-month outcome.
 
-| Overall weighting | High-satisfaction proportion | Approx. SE | Approx. 95% interval |
-
-|---|---|---|---|
-
-| unweighted | 72.57% | 0.22 pp | 72.16-73.01% |
-
-| equal_country | 71.18% | 0.30 pp | 70.60-71.77% |
-
-| population | 67.14% | 0.64 pp | 65.94-68.42% |
-
-| Descriptive contrast | Difference | Approx. SE | Approx. 95% interval |
-
-|---|---|---|---|
-
-| income high minus low | +34.24 pp | 0.99 pp | +32.18 to +36.13 pp |
-
-| paid minus unemployed | +18.67 pp | 1.25 pp | +16.22 to +21.22 pp |
-
-Revised from Define: these estimates fit only the 34,740 training respondents in 30 countries. Analysis weights are gwght / pi, correcting the country x outcome partition retention (pi=0.5-0.7); pooled size factors define different summaries. Bootstrap intervals use 1,000 iid respondent resamples within fixed countries and fixed weights. They are approximate: national PSU dependence, target/income nonresponse and measurement bias remain. No inference to the six held-out countries is made. Groups with raw or effective n below 30 are suppressed.
-
-Income is missing in 14.70% of the original EVS subset. For the revised training-country inference, size-weighted high-satisfaction proportions are 70.85% with observed income and 72.89% with missing income. This diagnoses a potentially selected complete-case population; it does not identify an MNAR correction.
-
-
-## 8. Causality, reproducibility and remaining evaluation
-
-<b>Causal estimate: N/A; causal standard error: N/A.</b> EVS has no baseline employment transition or 12-month outcome and cannot identify the intervention. The paid-work gap above is an association with a descriptive standard error, not a substitute causal estimate. A new longitudinal/experimental design is required; no estimator can repair absent identification.
-
-Environment: Python 3.12.14; scikit-learn 1.9.1; NumPy 2.5.4; SciPy 1.18.1. Seed 42. Input Parquet SHA-256: 978592d03407591d74b1... Full source/code hashes, package versions, split policy and optimizer settings are recorded. Source: EVS/WVS ZA7505 v5.0.0, doi:10.4232/1.14320. Reproduce with make train, make inference and make develop-reports.
+Software: Python 3.12.14; scikit-learn 1.9.1 RandomForestClassifier / HistGradientBoostingClassifier; NumPy 2.5.4; SciPy 1.18.1 minimize / lstsq. Full settings, coefficients and diagnostics: 02_develop/results/. Seed 42. Source: doi:10.4232/1.14320.

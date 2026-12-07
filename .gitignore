@@ -27,7 +27,6 @@ data/processed/*.metadata.json
 # Keep downloaded assignment PDFs and rendered deliverables local, while
 # allowing .gitkeep files to preserve the stage directories in Git.
 **/subject/*.pdf
-**/output/*
 !**/output/.gitkeep
 
 # Develop PDFs are small, reviewed project deliverables.

@@ -4,6 +4,10 @@ Audit date: 9 November 2026. Audited package/report revision: **v0.1.2**.
 The Part II prediction model is the unchanged frozen v0.1.0 artifact; the audit
 does not reselect it after production validation. No promise of a grade is made.
 
+Readability revision: the current PDFs use 2 / 2 / 1 pages. Their wording and
+layout are simpler; the frozen model, split, numerical results and evaluation
+rules are unchanged. Earlier PDFs remain in `output/archived/`.
+
 Statuses: **Covered** = a concrete deliverable/evidence is present;
 **Qualified** = evidence is supplied with a material scientific limitation;
 **External** = cannot be verified from the project files/local tests.
@@ -14,16 +18,16 @@ Source: `subject/model_development_report_part1_models.pdf`.
 
 | Requirement | Status | Concrete evidence |
 |---|---|---|
-| Work from the Define questions; identify revisions | Covered | Report I sections 1-3 and 6: prediction unchanged; population question explicitly narrowed from 36 to the 30 training countries. |
+| Work from the Define questions; identify revisions | Covered | Report I overview and sections 3-5: prediction unchanged; population question explicitly narrowed from 36 to the 30 training countries. |
 | At least three prediction approaches plus a baseline | Covered | Ordinal all-threshold logistic, random forest and histogram gradient boosting; empirical median/frequency baseline. Bagging and sequential boosting are different approaches, despite both using trees. |
-| Match outcome support and intended prediction moment | Covered | A170 is ordinal 1-10; ten probabilities and distribution median; predictors available after the non-target questionnaire. Numeric distances assumed only in the labelled auxiliary loss sensitivity. |
+| Match outcome support and intended prediction moment | Covered | A170 is ordinal 1-10; ten probabilities and distribution median; predictors available after the non-target questionnaire. Primary MAE uses score distance as a working approximation; numeric regression losses are a labelled auxiliary sensitivity. |
 | Choose appropriate inference and causal approaches | Qualified | Weighted ratio estimates with declared target/weights; prospective target-trial/doubly robust causal proposal. EVS does not identify the employment intervention. |
 | Overview table, one row per question | Covered | First table of Report I. |
 | Explain assumptions, plausibility, bias/variance/invalid uncertainty and repairs | Covered | Candidate table; inferential selection versus dependence discussion; separate causal identification and estimation assumptions. |
 | Finish each approach with an explicit verdict | Covered | Exact verdict language added to the four prediction approaches, inference and causality. |
-| Expected ranking and what would change it | Covered | Report I section 5: boosting expected to win; noisy signal may favour ordinal; calibration/group transfer could reverse the choice. |
-| Causal confounders, timing, overlap, consistency, spillovers and direction | Covered | Report I section 7: prior health can create upward confounding; current income can mediate; identification remains absent. |
-| Dataset/source and concise labelled prediction, inference, causality sections | Covered | DOI/source references, three-page PDF. |
+| Expected ranking and what would change it | Covered | Report I section 2: boosting expected to win; noisy signal may favour ordinal; calibration/group transfer could reverse the choice. |
+| Causal confounders, timing, overlap, consistency, spillovers and direction | Covered | Report I section 5: prior health can create upward confounding; current income can mediate; identification remains absent. |
+| Dataset/source and concise labelled prediction, inference, causality sections | Covered | DOI/source references, two-page PDF. |
 
 ## Part II: Training and Tuning
 
@@ -37,7 +41,7 @@ Source: `subject/model_development_report_part2_train.pdf`.
 | Tune all prediction candidates within training; fold-local preprocessing | Covered | `training.py`, `models.py`, `trials.json`; tests verify split isolation and that validation cannot change fitted encoding statistics. |
 | Report search method, space and chosen values; extend boundary ranges | Covered | Ordinal/forest grids, eight seeded boosting samples, one declared boundary extension; all tried configurations retained. This is a bounded search, not a proof of an unconstrained optimal hyperparameter. |
 | Training table: criteria, learned parameters, hyperparameters, optimizer | Covered | Report II first table includes prediction, inference and the non-estimable causal row; full numerical coefficients/settings in parameter JSON. |
-| Software/version/function, starts, tolerance, iterations, seed and convergence | Covered | Report II section 5 and JSON: analytic ordinal gradient/projected-gradient check, empirical starting cutpoints, Huber OLS start and gradient, tree settings/early stopping. Closed-form operations explicitly have no iterative optimizer. |
+| Software/version/function, starts, tolerance, iterations, seed and convergence | Covered | Report II section 4 and JSON: analytic ordinal gradient/projected-gradient check, empirical starting cutpoints, Huber OLS start and gradient, tree settings/early stopping. Closed-form operations explicitly have no iterative optimizer. |
 | Multiple starts/seeds for relevant non-convex procedures | Covered | `seed_stability_extended.json`, seeds 42/2026/2027, fixed configurations, CV spread and best/range of training log loss. Convex OLS/Huber/ordinal fits do not require random local starts; greedy trees do not provide a global-optimum certificate. |
 | At least one CV curve | Covered | `figures/cv_curve.png`, Report II page 2. |
 | Inference estimates, standard errors and how computed | Qualified | Training-only weighted ratios and differences; 1,000 fixed-country respondent bootstraps, split-retention correction. Intervals are approximate because definitive national PSU/stratum identifiers are unavailable. They are not presented as full complex-survey intervals. |
@@ -61,7 +65,7 @@ Source: `subject/model_development_report_part3_production.pdf`.
 | Bad inputs, out-of-range and unseen categories | Covered | Missing codes handled; unsupported countries, malformed/fractional/out-of-support values rejected; atomic output and input-overwrite protection. Dates are not model inputs. |
 | Reproducible installation and execution elsewhere | Covered | Clean installed-wheel environment and independently extracted submission-kit check; seeds, versions, metadata, reference examples and checksums. |
 | Honest uncertainty / coverage if intervals are displayed | Covered | No individual interval is displayed, so an 80% interval-coverage claim is not applicable. Category probabilities, reliability bins and limitations are supplied. Inferential approximate intervals are separately labelled. |
-| AI-written code verified by tests | Covered | 21 automated tests, numerical gradient checks, saved reference parity and installed-command tests. Test success does not prove all statistical assumptions. |
+| AI-written code verified by tests | Covered | Automated synthetic tests, numerical gradient checks, saved reference parity and installed-command tests. Test success does not prove all statistical assumptions. |
 | Approximately one-page report, runnable artifact/link | Covered | Report III is one page, with concrete commands; standalone submission ZIP plus repository link. |
 | No restricted data, personal records or credentials/history | Covered with limits | Allowlisted ZIP excludes Git history and raw/local data. Original 20 tracked revisions had no raw CSV/private-key/.env paths and no high-confidence credential-pattern matches. This is an automated audit, not proof against every conceivable secret format. |
 
