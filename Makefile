@@ -34,34 +34,39 @@ check: $(REQUIREMENTS_STAMP)
 	@echo "Project checks passed."
 
 help:
-	@echo "Available commands:"
-	@echo "  make          Print the EVS-focused dataset profile"
-	@echo "  make profile  Print the EVS-focused dataset profile"
-	@echo "  make profile-all  Print the complete joint EVS/WVS profile"
-	@echo "  make report   Print and save the EVS profile to $(PROFILE_REPORT)"
-	@echo "  make data     Build and validate $(PARQUET_DATA)"
-	@echo "  make setup    Create the environment and install requirements"
-	@echo "  make test     Run unit tests"
-	@echo "  make check    Compile modules and run unit tests"
-	@echo "  make train    Tune models using training-only validation"
-	@echo "  make inference  Weighted descriptions and approximate intervals"
-	@echo "  make develop-reports  Render the three Develop PDF reports"
-	@echo "  make predict-example  Predict synthetic example profiles"
-	@echo "  make verify-production  Saved-model and installed-command checks"
-	@echo "  make package  Build wheel and source distribution"
-	@echo "  make audit-supplements  Training-only loss and three-seed diagnostics"
-	@echo "  make submission  Assemble a data-free submission ZIP"
-	@echo "  make assure-setup  Prepare separate Python 3.12 assurance environment"
-	@echo "  make assure-check  Run synthetic assurance and existing tests"
-	@echo "  make assure-seal  Seal the protocol before test access"
-	@echo "  make assure-backtest  Evaluate frozen candidates or reuse sealed results"
-	@echo "  make assure-verify  Verify saved probabilities and country intervals"
-	@echo "  make assure-report  Build Part I PDF from aggregates"
-	@echo "  make assure-uncertainty  Check uncertainty from saved Part I predictions"
-	@echo "  make assure-uncertainty-report  Build Part II PDF from aggregates"
-	@echo "  make assure-stress  Check training support and synthetic stress scenarios"
-	@echo "  make assure-stress-report  Build Part III PDF from aggregates"
-	@echo "  make assure-restore-split  Restore a missing original split without training"
+	@echo "START HERE - README.md and docs/CODE_GUIDE.md"
+	@echo "  make assure-setup    Install the review environment (Python 3.12.14)"
+	@echo "  make demo            Predict 3 invented profiles; no survey needed"
+	@echo "  make assure-check    Run synthetic tests; no survey needed"
+	@echo "  make assure-reports  Rebuild all 3 Assure PDFs from saved results"
+	@echo ""
+	@echo "ASSURE - prepared .venv-assure; calculation needs local survey/archives"
+	@echo "  make assure-seal                Check and seal the frozen Part I plan"
+	@echo "  make assure-backtest            Evaluate frozen candidates or reuse sealed results"
+	@echo "  make assure-verify              Verify saved predictions and country intervals"
+	@echo "  make assure-uncertainty         Recalculate Part II from saved predictions"
+	@echo "  make assure-restore-split       Restore a missing original split without training"
+	@echo "  make assure-stress              Check training support and invented scenarios"
+	@echo "  make assure-report              Render Part I PDF only"
+	@echo "  make assure-uncertainty-report  Render Part II PDF only"
+	@echo "  make assure-stress-report       Render Part III PDF only"
+	@echo ""
+	@echo "ORIGINAL DATA / DEVELOP WORKFLOW - .venv; see docs/REPRODUCING.md"
+	@echo "  make setup             Install the full .venv environment"
+	@echo "  make data              Build and validate $(PARQUET_DATA)"
+	@echo "  make / make profile    Profile EVS (requires source survey)"
+	@echo "  make profile-all       Profile the joint EVS/WVS dataset"
+	@echo "  make report            Save the EVS profile to $(PROFILE_REPORT)"
+	@echo "  make train             Train/tune models; writes Develop artifacts"
+	@echo "  make inference         Weighted descriptions and approximate intervals"
+	@echo "  make audit-supplements Training-only loss and seed diagnostics"
+	@echo "  make define-continuity Check the original Define-to-Develop mapping"
+	@echo "  make develop-reports   Render Develop PDFs from saved results"
+	@echo "  make predict-example   Original prediction shortcut using .venv"
+	@echo "  make verify-production Saved-model parity and installed-command checks"
+	@echo "  make test / make check Run tests / compile and test"
+	@echo "  make package           Build wheel and source distribution"
+	@echo "  make submission        Build a data-free hand-in ZIP"
 
 $(PYTHON):
 	$(PYTHON_BASE) -m venv $(patsubst %/bin/python,%,$(PYTHON))
@@ -136,3 +141,10 @@ assure-stress-report:
 
 assure-restore-split:
 	@PYTHONPATH=src $(ASSURE_PYTHON) scripts/restore_assure_split.py --root .
+
+# Data-free shortcuts for a new reviewer; existing targets above are unchanged.
+.PHONY: demo assure-reports
+demo:
+	@PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(ASSURE_PYTHON) -c 'from evs_model.cli import predict_main; raise SystemExit(predict_main())' --input examples/respondents.csv --output examples/predictions.csv
+
+assure-reports: assure-report assure-uncertainty-report assure-stress-report

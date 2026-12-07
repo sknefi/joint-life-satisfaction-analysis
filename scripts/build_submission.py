@@ -19,8 +19,9 @@ for name in ('.gitattributes', '.gitignore', 'Makefile', 'README.md', 'pyproject
              '03_assure/README.md', '03_assure/SUBJECT_COMPLIANCE.md', 'data/README.md',
              '02_develop/SUBJECT_COMPLIANCE.md', '02_develop/DEFINE_TO_DEVELOP.md'):
     files.add(ROOT / name)
-for pattern in ('src/**/*.py', 'scripts/*.py', 'tests/*.py', '.github/workflows/*.yml',
-                'examples/*.csv', 'models/*', 'notebooks/*.ipynb', '02_develop/report/*.md',
+for pattern in ('docs/*.md', 'src/**/*.py', 'scripts/*.py', 'tests/*.py', '.github/workflows/*.yml',
+                'examples/*.csv', 'models/*', 'notebooks/*.ipynb', '01_define/report/*.tex',
+                '02_develop/report/*.md',
                 '02_develop/results/*.json', '02_develop/results/*.csv',
                 '02_develop/figures/*.png', '02_develop/output/*.pdf',
                 '03_assure/protocol/*', '03_assure/frozen/*', '03_assure/results/*.json',
