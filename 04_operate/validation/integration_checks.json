@@ -1,0 +1,13 @@
+{
+  "test_patients": 6003,
+  "package_vs_analysis_max_probability_difference": 0.0,
+  "save_load_identical": true,
+  "cli_predict_matches": true,
+  "cli_demo_passed": true,
+  "invalid_inputs_rejected": [
+    "invalid_ecog",
+    "unsupported_cancer",
+    "missing_column"
+  ],
+  "row_drop_preserves_other_risks": true
+}

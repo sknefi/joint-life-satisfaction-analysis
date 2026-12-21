@@ -1,0 +1,22 @@
+coxnet on 'landmark' features | trained on 2,500 patients (1,197 deaths within 12 months), eras ['IMPACT341', 'IMPACT410', 'IMPACT468'] | data fingerprint 23fb2b4cc003f357 | created 2026-12-21T11:23:40+00:00 
+
+            risk_12m                          issues
+PATIENT_ID                                          
+SYN-02500      0.488                                
+SYN-02501      0.287                                
+SYN-02502      0.477  warning: win_prog_max, lm_ecog
+SYN-02503      0.167                                
+SYN-02504      0.239                                
+SYN-02505      0.220                                
+warning: win_prog_max, lm_ecog: no information from months 0-6: the risk rests on day-0 data (1 patients)
+
+refused: cancer_type: the model only covers Breast Cancer, Colorectal Cancer, Non-Small Cell Lung Cancer, Pancreatic Cancer, Prostate Cancer (1 rows); lm_ecog: impossible value (allowed 0 to 5) (1 rows)
+
+            risk_12m                                        issues
+PATIENT_ID                                                        
+SYN-02500        NaN                                error: lm_ecog
+SYN-02501        NaN                            error: cancer_type
+SYN-02502      0.477  warning: tmb; warning: win_prog_max, lm_ecog
+SYN-02503      0.167                                              
+SYN-02504      0.239                                              
+SYN-02505      0.220                                              

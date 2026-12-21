@@ -1,0 +1,63 @@
+{
+  "comparisons": 542,
+  "within_tolerance": 542,
+  "outside_tolerance": 0,
+  "groups": {
+    "prediction_cv_calibration_uncertainty": 221,
+    "survival": 52,
+    "treatment_comparison": 46,
+    "raw_data_and_segments": 223
+  },
+  "largest_hr_difference": 3.489670570511194e-05,
+  "cox_solver_comparisons": [
+    {
+      "check": "primary (stabilised IPTW): hr",
+      "actual": 0.9849772685947552,
+      "expected": 0.9850121653004603,
+      "absolute_difference": 3.489670570511194e-05
+    },
+    {
+      "check": "without PD-L1: hr",
+      "actual": 0.9756042494051927,
+      "expected": 0.9756042487788793,
+      "absolute_difference": 6.263134455508634e-10
+    },
+    {
+      "check": "truncated weights 1/99 %: hr",
+      "actual": 1.0023002351994552,
+      "expected": 1.0022944204084454,
+      "absolute_difference": 5.814791009806086e-06
+    },
+    {
+      "check": "overlap weights: hr",
+      "actual": 1.0062266751383497,
+      "expected": 1.0062110699749551,
+      "absolute_difference": 1.560516339460527e-05
+    },
+    {
+      "check": "immuno + chemo vs chemo: hr",
+      "actual": 1.0669199684749497,
+      "expected": 1.0669199642902096,
+      "absolute_difference": 4.1847401099914805e-09
+    },
+    {
+      "check": "strategy by day 42: hr",
+      "actual": 0.8502011181998078,
+      "expected": 0.8502011161775118,
+      "absolute_difference": 2.0222959973281718e-09
+    },
+    {
+      "check": "calendar proxy: hr",
+      "actual": 1.3496797255539792,
+      "expected": 1.3496784775219253,
+      "absolute_difference": 1.2480320539243195e-06
+    },
+    {
+      "check": "calendar proxy, overlap weights: hr",
+      "actual": 1.1113951604521266,
+      "expected": 1.1113951597981286,
+      "absolute_difference": 6.539979668929163e-10
+    }
+  ],
+  "scope": "Independent recalculation from supplied raw outcomes, processed cohorts, saved predictions and intervals. Fresh execution is recorded separately in reperform_comparisons.json and integration_checks.json."
+}

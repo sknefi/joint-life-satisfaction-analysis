@@ -1,0 +1,224 @@
+check,actual,expected,absolute_difference,tolerance,passed
+raw vs processed OS_MONTHS max error,0.0,0.0,0.0,0.0,True
+raw vs processed death indicator disagreements,0.0,0.0,0.0,0.0,True
+first sample selection disagreements,0.0,0.0,0.0,0.0,True
+raw vs processed cancer-type disagreements,0.0,0.0,0.0,0.0,True
+raw vs processed sequencing-era disagreements,0.0,0.0,0.0,0.0,True
+raw analysis inclusion disagreements,0.0,0.0,0.0,0.0,True
+raw-to-landmark patient membership differences,0.0,0.0,0.0,0.0,True
+raw-to-landmark remaining time max error,0.0,0.0,0.0,0.0,True
+XGBoost (champion) per 1000: deaths flagged in time,140.07466078279742,140.07466078279745,2.842170943040401e-14,1e-09,True
+XGBoost (champion) per 1000: deaths missed,39.163535359714075,39.163535359714075,0.0,1e-09,True
+XGBoost (champion) per 1000: unnecessary flags,120.71666476572454,120.71666476572454,0.0,1e-09,True
+Elastic-net Cox per 1000: deaths flagged in time,135.32416614927294,135.32416614927294,0.0,1e-09,True
+Elastic-net Cox per 1000: deaths missed,43.914029993238564,43.914029993238564,0.0,1e-09,True
+Elastic-net Cox per 1000: unnecessary flags,120.71666476572454,120.71666476572454,0.0,1e-09,True
+Neural network per 1000: deaths flagged in time,135.170265558694,135.17026555869404,2.842170943040401e-14,1e-09,True
+Neural network per 1000: deaths missed,44.06793058381748,44.06793058381748,0.0,1e-09,True
+Neural network per 1000: unnecessary flags,122.11062163368902,122.11062163368902,0.0,1e-09,True
+"XGBoost, day 0 per 1000: deaths flagged in time",129.11526476607747,129.1152647660775,2.842170943040401e-14,1e-09,True
+"XGBoost, day 0 per 1000: deaths missed",50.122931376434025,50.122931376434025,0.0,1e-09,True
+"XGBoost, day 0 per 1000: unnecessary flags",175.35977398993245,175.35977398993242,2.842170943040401e-14,1e-09,True
+Kaplan-Meier by type per 1000: deaths flagged in time,51.6600452275537,51.660045227553695,7.105427357601002e-15,1e-09,True
+Kaplan-Meier by type per 1000: deaths missed,127.5781509149578,127.5781509149578,0.0,1e-09,True
+Kaplan-Meier by type per 1000: unnecessary flags,76.94641911163966,76.94641911163966,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost (champion): n,1801.0,1801.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost (champion): Brier,0.09933609372160886,0.09933609372160886,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost (champion): lo,0.09027176701547204,0.09027176701547204,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost (champion): hi,0.1098874621769525,0.1098874621769525,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost (champion): AUC,0.8814988560794993,0.8814988560794995,2.220446049250313e-16,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Elastic-net Cox: n,1801.0,1801.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Elastic-net Cox: Brier,0.10166520546807933,0.10166520546807933,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Elastic-net Cox: lo,0.09137023332137158,0.09137023332137158,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Elastic-net Cox: hi,0.11159454262640872,0.11159454262640872,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Elastic-net Cox: AUC,0.877788014179895,0.877788014179895,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Neural network: n,1801.0,1801.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Neural network: Brier,0.10484750041007698,0.10484750041007698,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Neural network: lo,0.09576182619687114,0.09576182619687114,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Neural network: hi,0.113857314529835,0.113857314529835,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Neural network: AUC,0.8691072232770436,0.8691072232770438,2.220446049250313e-16,1e-09,True
+"backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost, day 0: n",1801.0,1801.0,0.0,1e-09,True
+"backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost, day 0: Brier",0.13483866632138153,0.13483866632138153,0.0,1e-09,True
+"backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost, day 0: lo",0.1240353941820763,0.1240353941820763,0.0,1e-09,True
+"backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost, day 0: hi",0.14704692889367849,0.14704692889367849,0.0,1e-09,True
+"backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/XGBoost, day 0: AUC",0.7817876275498848,0.781787627549885,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Kaplan-Meier by type: n,1801.0,1801.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Kaplan-Meier by type: Brier,0.1613664022033209,0.1613664022033209,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Kaplan-Meier by type: lo,0.14863973008260853,0.14863973008260853,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Kaplan-Meier by type: hi,0.17519499249325068,0.17519499249325068,0.0,1e-09,True
+backtest_by_cancer_type.csv Non-Small Cell Lung Cancer/Kaplan-Meier by type: AUC,0.5,0.5,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/XGBoost (champion): n,883.0,883.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/XGBoost (champion): Brier,0.04818889693650758,0.04818889693650758,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/XGBoost (champion): lo,0.0386984026369973,0.0386984026369973,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/XGBoost (champion): hi,0.060651869067195746,0.060651869067195746,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/XGBoost (champion): AUC,0.9196130521458538,0.9196130521458538,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Elastic-net Cox: n,883.0,883.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Elastic-net Cox: Brier,0.050883211799759034,0.050883211799759034,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Elastic-net Cox: lo,0.0388605178226798,0.0388605178226798,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Elastic-net Cox: hi,0.06304639463097061,0.06304639463097061,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Elastic-net Cox: AUC,0.9028834681811564,0.9028834681811561,3.3306690738754696e-16,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Neural network: n,883.0,883.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Neural network: Brier,0.05004234872857288,0.05004234872857288,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Neural network: lo,0.03926967856992934,0.03926967856992934,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Neural network: hi,0.06233268361060239,0.06233268361060239,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Neural network: AUC,0.9117200967624731,0.911720096762473,1.1102230246251565e-16,1e-09,True
+"backtest_by_cancer_type.csv Prostate Cancer/XGBoost, day 0: n",883.0,883.0,0.0,1e-09,True
+"backtest_by_cancer_type.csv Prostate Cancer/XGBoost, day 0: Brier",0.05979394110297779,0.05979394110297779,0.0,1e-09,True
+"backtest_by_cancer_type.csv Prostate Cancer/XGBoost, day 0: lo",0.04794037658679515,0.04794037658679515,0.0,1e-09,True
+"backtest_by_cancer_type.csv Prostate Cancer/XGBoost, day 0: hi",0.07292115030858434,0.07292115030858434,0.0,1e-09,True
+"backtest_by_cancer_type.csv Prostate Cancer/XGBoost, day 0: AUC",0.8704573459159058,0.8704573459159058,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Kaplan-Meier by type: n,883.0,883.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Kaplan-Meier by type: Brier,0.0806182944088411,0.0806182944088411,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Kaplan-Meier by type: lo,0.0652183956095769,0.0652183956095769,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Kaplan-Meier by type: hi,0.09639691049222826,0.09639691049222826,0.0,1e-09,True
+backtest_by_cancer_type.csv Prostate Cancer/Kaplan-Meier by type: AUC,0.5000000000000001,0.5,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/XGBoost (champion): n,1583.0,1583.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/XGBoost (champion): Brier,0.08034591435924031,0.08034591435924031,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/XGBoost (champion): lo,0.07131687799147476,0.07131687799147476,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/XGBoost (champion): hi,0.09336410457031925,0.09336410457031925,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/XGBoost (champion): AUC,0.8911329800862424,0.8911329800862425,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Elastic-net Cox: n,1583.0,1583.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Elastic-net Cox: Brier,0.0844008212086655,0.0844008212086655,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Elastic-net Cox: lo,0.0753138028841455,0.0753138028841455,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Elastic-net Cox: hi,0.09564391562423126,0.09564391562423126,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Elastic-net Cox: AUC,0.8803820282194867,0.8803820282194866,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Neural network: n,1583.0,1583.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Neural network: Brier,0.08356979462405036,0.08356979462405036,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Neural network: lo,0.07311442472325867,0.07311442472325867,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Neural network: hi,0.09405290159312632,0.09405290159312632,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Neural network: AUC,0.8817718058209706,0.8817718058209706,0.0,1e-09,True
+"backtest_by_cancer_type.csv Colorectal Cancer/XGBoost, day 0: n",1583.0,1583.0,0.0,1e-09,True
+"backtest_by_cancer_type.csv Colorectal Cancer/XGBoost, day 0: Brier",0.09812596543977357,0.09812596543977357,0.0,1e-09,True
+"backtest_by_cancer_type.csv Colorectal Cancer/XGBoost, day 0: lo",0.08793097717353467,0.08793097717353467,0.0,1e-09,True
+"backtest_by_cancer_type.csv Colorectal Cancer/XGBoost, day 0: hi",0.11060812961755051,0.11060812961755051,0.0,1e-09,True
+"backtest_by_cancer_type.csv Colorectal Cancer/XGBoost, day 0: AUC",0.8314314531301993,0.8314314531301992,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Kaplan-Meier by type: n,1583.0,1583.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Kaplan-Meier by type: Brier,0.12189702172367356,0.12189702172367356,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Kaplan-Meier by type: lo,0.10913123362968298,0.10913123362968298,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Kaplan-Meier by type: hi,0.1350827242216319,0.1350827242216319,0.0,1e-09,True
+backtest_by_cancer_type.csv Colorectal Cancer/Kaplan-Meier by type: AUC,0.5,0.5,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost (champion): n,813.0,813.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost (champion): Brier,0.15205486846126648,0.15205486846126648,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost (champion): lo,0.13331643872972282,0.13331643872972282,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost (champion): hi,0.1717310327693549,0.1717310327693549,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost (champion): AUC,0.8502578930765385,0.8502578930765383,2.220446049250313e-16,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Elastic-net Cox: n,813.0,813.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Elastic-net Cox: Brier,0.16330313191804857,0.16330313191804857,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Elastic-net Cox: lo,0.14732627058838096,0.14732627058838096,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Elastic-net Cox: hi,0.18658338096973456,0.18658338096973456,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Elastic-net Cox: AUC,0.8259341105772138,0.8259341105772134,3.3306690738754696e-16,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Neural network: n,813.0,813.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Neural network: Brier,0.16132816410045359,0.16132816410045359,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Neural network: lo,0.14499414321345178,0.14499414321345178,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Neural network: hi,0.1777933852985149,0.1777933852985149,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Neural network: AUC,0.8288937004513507,0.8288937004513506,1.1102230246251565e-16,1e-09,True
+"backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost, day 0: n",813.0,813.0,0.0,1e-09,True
+"backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost, day 0: Brier",0.20109496514315645,0.20109496514315645,0.0,1e-09,True
+"backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost, day 0: lo",0.17917321757467025,0.17917321757467025,0.0,1e-09,True
+"backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost, day 0: hi",0.22092292506764555,0.22092292506764555,0.0,1e-09,True
+"backtest_by_cancer_type.csv Pancreatic Cancer/XGBoost, day 0: AUC",0.7415313069475244,0.7415313069475242,2.220446049250313e-16,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Kaplan-Meier by type: n,813.0,813.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Kaplan-Meier by type: Brier,0.2385615211297,0.2385615211297,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Kaplan-Meier by type: lo,0.22614171358545043,0.22614171358545043,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Kaplan-Meier by type: hi,0.25297279325761357,0.25297279325761357,0.0,1e-09,True
+backtest_by_cancer_type.csv Pancreatic Cancer/Kaplan-Meier by type: AUC,0.5000000000000001,0.5,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/XGBoost (champion): n,923.0,923.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/XGBoost (champion): Brier,0.06950353513444824,0.06950353513444824,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/XGBoost (champion): lo,0.05913644046308741,0.05913644046308741,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/XGBoost (champion): hi,0.08112607784591329,0.08112607784591329,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/XGBoost (champion): AUC,0.8959833079514694,0.8959833079514695,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Elastic-net Cox: n,923.0,923.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Elastic-net Cox: Brier,0.0728348269410385,0.0728348269410385,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Elastic-net Cox: lo,0.060635722543040636,0.060635722543040636,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Elastic-net Cox: hi,0.08648629451779119,0.08648629451779119,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Elastic-net Cox: AUC,0.8849235966867188,0.8849235966867188,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Neural network: n,923.0,923.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Neural network: Brier,0.06995882365358491,0.06995882365358491,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Neural network: lo,0.05953728116148108,0.05953728116148108,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Neural network: hi,0.08260108667829007,0.08260108667829007,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Neural network: AUC,0.8822440021501458,0.8822440021501459,1.1102230246251565e-16,1e-09,True
+"backtest_by_cancer_type.csv Breast Cancer/XGBoost, day 0: n",923.0,923.0,0.0,1e-09,True
+"backtest_by_cancer_type.csv Breast Cancer/XGBoost, day 0: Brier",0.08096100855933012,0.08096100855933012,0.0,1e-09,True
+"backtest_by_cancer_type.csv Breast Cancer/XGBoost, day 0: lo",0.06917082848420521,0.06917082848420521,0.0,1e-09,True
+"backtest_by_cancer_type.csv Breast Cancer/XGBoost, day 0: hi",0.093391346548571,0.093391346548571,0.0,1e-09,True
+"backtest_by_cancer_type.csv Breast Cancer/XGBoost, day 0: AUC",0.8458467360569697,0.8458467360569698,1.1102230246251565e-16,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Kaplan-Meier by type: n,923.0,923.0,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Kaplan-Meier by type: Brier,0.0978997736253827,0.0978997736253827,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Kaplan-Meier by type: lo,0.08216236444968253,0.08216236444968253,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Kaplan-Meier by type: hi,0.11407843879564526,0.11407843879564526,0.0,1e-09,True
+backtest_by_cancer_type.csv Breast Cancer/Kaplan-Meier by type: AUC,0.5,0.5,0.0,1e-09,True
+backtest_by_period.csv early/XGBoost (champion): n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv early/XGBoost (champion): Brier,0.08902402371695171,0.08902402371695171,0.0,1e-09,True
+backtest_by_period.csv early/XGBoost (champion): lo,0.0815372847252317,0.0815372847252317,0.0,1e-09,True
+backtest_by_period.csv early/XGBoost (champion): hi,0.09954652044383505,0.09954652044383505,0.0,1e-09,True
+backtest_by_period.csv early/XGBoost (champion): AUC,0.9060460348795669,0.9060460348795669,0.0,1e-09,True
+backtest_by_period.csv early/Elastic-net Cox: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv early/Elastic-net Cox: Brier,0.09314208602868904,0.09314208602868904,0.0,1e-09,True
+backtest_by_period.csv early/Elastic-net Cox: lo,0.08481421370136778,0.08481421370136778,0.0,1e-09,True
+backtest_by_period.csv early/Elastic-net Cox: hi,0.10252348452506832,0.10252348452506832,0.0,1e-09,True
+backtest_by_period.csv early/Elastic-net Cox: AUC,0.8986484631684077,0.8986484631684077,0.0,1e-09,True
+backtest_by_period.csv early/Neural network: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv early/Neural network: Brier,0.09206886533369828,0.09206886533369828,0.0,1e-09,True
+backtest_by_period.csv early/Neural network: lo,0.08381318066858115,0.08381318066858115,0.0,1e-09,True
+backtest_by_period.csv early/Neural network: hi,0.10068308862087201,0.10068308862087201,0.0,1e-09,True
+backtest_by_period.csv early/Neural network: AUC,0.898758589326153,0.8987585893261532,1.1102230246251565e-16,1e-09,True
+"backtest_by_period.csv early/XGBoost, day 0: n",2001.0,2001.0,0.0,1e-09,True
+"backtest_by_period.csv early/XGBoost, day 0: Brier",0.11659815288306231,0.11659815288306231,0.0,1e-09,True
+"backtest_by_period.csv early/XGBoost, day 0: lo",0.10689279060604208,0.10689279060604208,0.0,1e-09,True
+"backtest_by_period.csv early/XGBoost, day 0: hi",0.12446026840007897,0.12446026840007897,0.0,1e-09,True
+"backtest_by_period.csv early/XGBoost, day 0: AUC",0.8423378355592391,0.8423378355592392,1.1102230246251565e-16,1e-09,True
+backtest_by_period.csv early/Kaplan-Meier by type: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv early/Kaplan-Meier by type: Brier,0.1473905224534326,0.1473905224534326,0.0,1e-09,True
+backtest_by_period.csv early/Kaplan-Meier by type: lo,0.1365155796538703,0.1365155796538703,0.0,1e-09,True
+backtest_by_period.csv early/Kaplan-Meier by type: hi,0.15724438382686412,0.15724438382686412,0.0,1e-09,True
+backtest_by_period.csv early/Kaplan-Meier by type: AUC,0.6489375897603561,0.6489375897603562,1.1102230246251565e-16,1e-09,True
+backtest_by_period.csv middle/XGBoost (champion): n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv middle/XGBoost (champion): Brier,0.08601214777135692,0.08601214777135692,0.0,1e-09,True
+backtest_by_period.csv middle/XGBoost (champion): lo,0.07679016020418745,0.07679016020418745,0.0,1e-09,True
+backtest_by_period.csv middle/XGBoost (champion): hi,0.09415363011773634,0.09415363011773634,0.0,1e-09,True
+backtest_by_period.csv middle/XGBoost (champion): AUC,0.9004856907924921,0.900485690792492,1.1102230246251565e-16,1e-09,True
+backtest_by_period.csv middle/Elastic-net Cox: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv middle/Elastic-net Cox: Brier,0.09039792384804818,0.09039792384804818,0.0,1e-09,True
+backtest_by_period.csv middle/Elastic-net Cox: lo,0.08273005078430479,0.08273005078430479,0.0,1e-09,True
+backtest_by_period.csv middle/Elastic-net Cox: hi,0.09865148477270325,0.09865148477270325,0.0,1e-09,True
+backtest_by_period.csv middle/Elastic-net Cox: AUC,0.8923556866383388,0.8923556866383386,1.1102230246251565e-16,1e-09,True
+backtest_by_period.csv middle/Neural network: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv middle/Neural network: Brier,0.09153860811822699,0.09153860811822699,0.0,1e-09,True
+backtest_by_period.csv middle/Neural network: lo,0.08136662948063896,0.08136662948063896,0.0,1e-09,True
+backtest_by_period.csv middle/Neural network: hi,0.10051766816699302,0.10051766816699302,0.0,1e-09,True
+backtest_by_period.csv middle/Neural network: AUC,0.887657324021376,0.8876573240213756,3.3306690738754696e-16,1e-09,True
+"backtest_by_period.csv middle/XGBoost, day 0: n",2001.0,2001.0,0.0,1e-09,True
+"backtest_by_period.csv middle/XGBoost, day 0: Brier",0.10772742179918948,0.10772742179918948,0.0,1e-09,True
+"backtest_by_period.csv middle/XGBoost, day 0: lo",0.09932020716960788,0.09932020716960788,0.0,1e-09,True
+"backtest_by_period.csv middle/XGBoost, day 0: hi",0.11593703169572474,0.11593703169572474,0.0,1e-09,True
+"backtest_by_period.csv middle/XGBoost, day 0: AUC",0.8436855945106092,0.8436855945106089,3.3306690738754696e-16,1e-09,True
+backtest_by_period.csv middle/Kaplan-Meier by type: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv middle/Kaplan-Meier by type: Brier,0.13159645377378928,0.13159645377378928,0.0,1e-09,True
+backtest_by_period.csv middle/Kaplan-Meier by type: lo,0.12220775749171048,0.12220775749171048,0.0,1e-09,True
+backtest_by_period.csv middle/Kaplan-Meier by type: hi,0.14244124131214625,0.14244124131214625,0.0,1e-09,True
+backtest_by_period.csv middle/Kaplan-Meier by type: AUC,0.6688818943456563,0.6688818943456564,1.1102230246251565e-16,1e-09,True
+backtest_by_period.csv late/XGBoost (champion): n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv late/XGBoost (champion): Brier,0.09323578415850738,0.09323578415850738,0.0,1e-09,True
+backtest_by_period.csv late/XGBoost (champion): lo,0.07244919579272859,0.07244919579272859,0.0,1e-09,True
+backtest_by_period.csv late/XGBoost (champion): hi,0.11275428699959154,0.11275428699959154,0.0,1e-09,True
+backtest_by_period.csv late/XGBoost (champion): AUC,0.8813288420850426,0.8813288420850428,2.220446049250313e-16,1e-09,True
+backtest_by_period.csv late/Elastic-net Cox: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv late/Elastic-net Cox: Brier,0.09474667795776347,0.09474667795776347,0.0,1e-09,True
+backtest_by_period.csv late/Elastic-net Cox: lo,0.0761458892533631,0.0761458892533631,0.0,1e-09,True
+backtest_by_period.csv late/Elastic-net Cox: hi,0.11823018244924692,0.11823018244924692,0.0,1e-09,True
+backtest_by_period.csv late/Elastic-net Cox: AUC,0.8762003344055624,0.8762003344055624,0.0,1e-09,True
+backtest_by_period.csv late/Neural network: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv late/Neural network: Brier,0.0956001219711379,0.0956001219711379,0.0,1e-09,True
+backtest_by_period.csv late/Neural network: lo,0.07505526789655777,0.07505526789655777,0.0,1e-09,True
+backtest_by_period.csv late/Neural network: hi,0.12489275105992227,0.12489275105992227,0.0,1e-09,True
+backtest_by_period.csv late/Neural network: AUC,0.8741350637368401,0.8741350637368401,0.0,1e-09,True
+"backtest_by_period.csv late/XGBoost, day 0: n",2001.0,2001.0,0.0,1e-09,True
+"backtest_by_period.csv late/XGBoost, day 0: Brier",0.11823682463554146,0.11823682463554146,0.0,1e-09,True
+"backtest_by_period.csv late/XGBoost, day 0: lo",0.09395526375444728,0.09395526375444728,0.0,1e-09,True
+"backtest_by_period.csv late/XGBoost, day 0: hi",0.1436832195040942,0.1436832195040942,0.0,1e-09,True
+"backtest_by_period.csv late/XGBoost, day 0: AUC",0.7952331373555432,0.7952331373555432,0.0,1e-09,True
+backtest_by_period.csv late/Kaplan-Meier by type: n,2001.0,2001.0,0.0,1e-09,True
+backtest_by_period.csv late/Kaplan-Meier by type: Brier,0.1366288579856567,0.1366288579856567,0.0,1e-09,True
+backtest_by_period.csv late/Kaplan-Meier by type: lo,0.11939564506791597,0.11939564506791597,0.0,1e-09,True
+backtest_by_period.csv late/Kaplan-Meier by type: hi,0.15520929645523956,0.15520929645523956,0.0,1e-09,True
+backtest_by_period.csv late/Kaplan-Meier by type: AUC,0.6565639966014674,0.6565639966014677,3.3306690738754696e-16,1e-09,True

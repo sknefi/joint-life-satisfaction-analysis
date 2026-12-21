@@ -1,0 +1,31 @@
+{
+  "eligible_n": 656,
+  "immunotherapy_n": 470,
+  "immunotherapy_with_chemotherapy_n": 301,
+  "immunotherapy_without_chemotherapy_n": 169,
+  "squamous_n": 72,
+  "immunotherapy_after_time_zero_n": 4,
+  "delay_min_days": 1.0,
+  "delay_max_days": 9.0,
+  "original_primary_point_estimate": {
+    "S1": 0.3730478233656392,
+    "S0": 0.3546836406765389,
+    "diff": 0.018364182689100284,
+    "hr": 0.9849772685947552,
+    "max_smd_weighted": 0.08576882371646086,
+    "ess": "441/122",
+    "n": "470/186",
+    "w_max": 6.059905845559689
+  },
+  "excluding_delayed_starts_point_estimate": {
+    "S1": 0.3733758679373276,
+    "S0": 0.3547127065686576,
+    "diff": 0.018663161368669967,
+    "hr": 0.981870691815488,
+    "max_smd_weighted": 0.08612661540272819,
+    "ess": "437/122",
+    "n": "466/186",
+    "w_max": 5.911089836748439
+  },
+  "interpretation": "Excluding delayed starts is an exploratory diagnostic, not a causal correction."
+}

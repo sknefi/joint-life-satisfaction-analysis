@@ -1,0 +1,2 @@
+20 risks written to /private/tmp/operate-final-validation-21ebpk9l/validation/temporary_cli_risks.csv (0 refused, 4 with issues)
+warning: win_prog_max, win_ecog_last, lm_ecog, lm_prog_max_recent, win_presence_mean: no information from months 0-6: the risk rests on day-0 data (4 patients)

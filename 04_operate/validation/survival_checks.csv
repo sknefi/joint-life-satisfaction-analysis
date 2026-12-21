@@ -1,0 +1,53 @@
+check,actual,expected,absolute_difference,tolerance,passed
+original patient count,24950.0,24950.0,0.0,0.0,True
+analysis population,24948.0,24948.0,0.0,0.0,True
+survival Breast Cancer: S,0.7583938662982028,0.7583938662982028,0.0,1e-09,True
+survival Breast Cancer: se,0.006094632546805105,0.006094632546805107,2.6020852139652106e-18,1e-09,True
+survival Breast Cancer: lo,0.7462009681027324,0.7462009681027324,0.0,1e-09,True
+survival Breast Cancer: hi,0.7700946737797161,0.7700946737797161,0.0,1e-09,True
+survival Breast Cancer: median_months,85.64374176,85.64374176,0.0,1e-09,True
+survival Breast Cancer: n,5357.0,5357.0,0.0,1e-09,True
+survival Breast Cancer: deaths,1986.0,1986.0,0.0,1e-09,True
+survival Breast Cancer: se_bootstrap,0.006079574313381069,0.006079574313381069,0.0,1e-09,True
+survival Breast Cancer: S_era_standardised,0.7593455870752192,0.7593455870752192,0.0,1e-09,True
+survival Breast Cancer: se_era_standardised,0.0060948471884968635,0.006094847188496864,8.673617379884035e-19,1e-09,True
+survival Colorectal Cancer: S,0.714338009598935,0.714338009598935,0.0,1e-09,True
+survival Colorectal Cancer: se,0.006550246102249293,0.006550246102249294,8.673617379884035e-19,1e-09,True
+survival Colorectal Cancer: lo,0.7012716098824142,0.7012716098824142,0.0,1e-09,True
+survival Colorectal Cancer: hi,0.7269493701403362,0.7269493701403362,0.0,1e-09,True
+survival Colorectal Cancer: median_months,53.09583222,53.09583222,0.0,1e-09,True
+survival Colorectal Cancer: n,5529.0,5529.0,0.0,1e-09,True
+survival Colorectal Cancer: deaths,2213.0,2213.0,0.0,1e-09,True
+survival Colorectal Cancer: se_bootstrap,0.006769696269444866,0.006769696269444866,0.0,1e-09,True
+survival Colorectal Cancer: S_era_standardised,0.7179162786676995,0.7179162786676995,0.0,1e-09,True
+survival Colorectal Cancer: se_era_standardised,0.006610732115913434,0.006610732115913434,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: S,0.6101213813580496,0.6101213813580496,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: se,0.005811070951400718,0.005811070951400718,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: lo,0.5986237185469125,0.5986237185469125,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: hi,0.6214014070842281,0.6214014070842281,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: median_months,39.813655,39.813655,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: n,7766.0,7766.0,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: deaths,3953.0,3953.0,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: se_bootstrap,0.005767020945896683,0.005767020945896683,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: S_era_standardised,0.6135512841531034,0.6135512841531034,0.0,1e-09,True
+survival Non-Small Cell Lung Cancer: se_era_standardised,0.0058456742813127165,0.005845674281312715,1.734723475976807e-18,1e-09,True
+survival Pancreatic Cancer: S,0.3883306152672408,0.3883306152672408,0.0,1e-09,True
+survival Pancreatic Cancer: se,0.009532507760045784,0.00953250776004579,5.204170427930421e-18,1e-09,True
+survival Pancreatic Cancer: lo,0.36962924411699644,0.3696292441169964,5.551115123125783e-17,1e-09,True
+survival Pancreatic Cancer: hi,0.4069807981014914,0.4069807981014914,0.0,1e-09,True
+survival Pancreatic Cancer: median_months,17.52326847,17.52326847,0.0,1e-09,True
+survival Pancreatic Cancer: n,3094.0,3094.0,0.0,1e-09,True
+survival Pancreatic Cancer: deaths,2109.0,2109.0,0.0,1e-09,True
+survival Pancreatic Cancer: se_bootstrap,0.00927974474862455,0.00927974474862455,0.0,1e-09,True
+survival Pancreatic Cancer: S_era_standardised,0.3861839723245548,0.3861839723245548,0.0,1e-09,True
+survival Pancreatic Cancer: se_era_standardised,0.009897181173469433,0.009897181173469433,0.0,1e-09,True
+survival Prostate Cancer: S,0.7959228430366023,0.7959228430366023,0.0,1e-09,True
+survival Prostate Cancer: se,0.007562491390486794,0.007562491390486793,8.673617379884035e-19,1e-09,True
+survival Prostate Cancer: lo,0.7806280565765554,0.7806280565765554,0.0,1e-09,True
+survival Prostate Cancer: hi,0.8102845460138347,0.8102845460138347,0.0,1e-09,True
+survival Prostate Cancer: median_months,83.47388112,83.47388112,0.0,1e-09,True
+survival Prostate Cancer: n,3202.0,3202.0,0.0,1e-09,True
+survival Prostate Cancer: deaths,1034.0,1034.0,0.0,1e-09,True
+survival Prostate Cancer: se_bootstrap,0.007562344130358165,0.007562344130358165,0.0,1e-09,True
+survival Prostate Cancer: S_era_standardised,0.795910352950221,0.795910352950221,0.0,1e-09,True
+survival Prostate Cancer: se_era_standardised,0.0077814219246438434,0.0077814219246438434,0.0,1e-09,True

@@ -1,0 +1,15 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.4",
+  "pandas": "2.3.3",
+  "pyarrow": "26.0.1",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "scikit-survival": "0.28.0",
+  "xgboost": "3.4.1",
+  "torch": "2.15.0",
+  "pytest": "9.2.0",
+  "lifelines": "0.30.3",
+  "statsmodels": "0.15.0",
+  "openmp_setup": "DYLD_LIBRARY_PATH points to the OpenMP library supplied by the installed torch wheel. No project source was changed; xgboost and torch calculations ran in separate processes."
+}

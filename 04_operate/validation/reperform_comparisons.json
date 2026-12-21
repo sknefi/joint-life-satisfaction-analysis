@@ -1,0 +1,15 @@
+{
+  "notebooks_completed": [
+    "09",
+    "10",
+    "11"
+  ],
+  "tables_compared": 15,
+  "tables_match": true,
+  "individual_intervals_match": true,
+  "individual_interval_rows": 6003,
+  "interval_maximum_difference": 0.0,
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-10,
+  "scope": "Compare outputs after successful execution of all code cells in notebooks 09-11."
+}
